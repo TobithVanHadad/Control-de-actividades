@@ -40,9 +40,12 @@ PRIORITY_COLOR_MAP = {
 }
 PRIORITY_CELL_STYLES = {
     "urgente": "background-color: #fee2e2; color: #991b1b; font-weight: 700;",
+    "urgent": "background-color: #fee2e2; color: #991b1b; font-weight: 700;",
     "alta": "background-color: #fef3c7; color: #92400e; font-weight: 700;",
+    "high": "background-color: #fef3c7; color: #92400e; font-weight: 700;",
     "normal": "background-color: #dcfce7; color: #166534; font-weight: 700;",
     "baja": "background-color: #e2e8f0; color: #334155; font-weight: 700;",
+    "low": "background-color: #e2e8f0; color: #334155; font-weight: 700;",
 }
 USER_CHARACTERISTIC_TYPES = (
     "marca realizada",
@@ -52,6 +55,172 @@ USER_CHARACTERISTIC_TYPES = (
     "experiencia",
     "otra",
 )
+LANGUAGES = {"es": "Espanol", "en": "English"}
+DEFAULT_LANGUAGE = "es"
+
+OPTION_LABELS = {
+    "activa": {"es": "activa", "en": "active"},
+    "en proceso": {"es": "en proceso", "en": "in progress"},
+    "bloqueada": {"es": "bloqueada", "en": "blocked"},
+    "enviada a revision": {"es": "enviada a revision", "en": "sent for review"},
+    "aprobada": {"es": "aprobada", "en": "approved"},
+    "retrabajo": {"es": "retrabajo", "en": "rework"},
+    "terminada": {"es": "terminada", "en": "completed"},
+    "cancelada": {"es": "cancelada", "en": "cancelled"},
+    "normal": {"es": "normal", "en": "normal"},
+    "alta": {"es": "alta", "en": "high"},
+    "urgente": {"es": "urgente", "en": "urgent"},
+    "baja": {"es": "baja", "en": "low"},
+    "meeting": {"es": "meeting", "en": "meeting"},
+    "capacitacion": {"es": "capacitacion", "en": "training"},
+    "bloqueo operativo": {"es": "bloqueo operativo", "en": "operational blocker"},
+    "otro": {"es": "otro", "en": "other"},
+    "grupal": {"es": "grupal", "en": "group"},
+    "individual": {"es": "individual", "en": "individual"},
+    "Semana": {"es": "Semana", "en": "Week"},
+    "Mes": {"es": "Mes", "en": "Month"},
+}
+
+I18N = {
+    "language": {"es": "Idioma", "en": "Language"},
+    "app_title": {"es": "Control de actividades", "en": "Activity control"},
+    "app_caption": {
+        "es": "Control interno de avances, tiempos y actividades.",
+        "en": "Internal control for progress, time, and activities.",
+    },
+    "user": {"es": "Usuario", "en": "User"},
+    "password": {"es": "Contrasena", "en": "Password"},
+    "login": {"es": "Entrar", "en": "Sign in"},
+    "logout": {"es": "Salir", "en": "Sign out"},
+    "bad_login": {"es": "Usuario o contrasena incorrectos.", "en": "Incorrect user or password."},
+    "menu": {"es": "Menu", "en": "Menu"},
+    "menu.dashboard": {"es": "Dashboard", "en": "Dashboard"},
+    "menu.progress": {"es": "Mis avances", "en": "My progress"},
+    "menu.self_assign": {"es": "Autoasignar", "en": "Self-assign"},
+    "menu.incidents": {"es": "Incidentes", "en": "Incidents"},
+    "menu.reports": {"es": "Reportes", "en": "Reports"},
+    "menu.assignments": {"es": "Asignaciones", "en": "Assignments"},
+    "menu.catalog": {"es": "Catalogo", "en": "Catalog"},
+    "menu.audit": {"es": "Auditoria", "en": "Audit"},
+    "menu.users": {"es": "Usuarios", "en": "Users"},
+    "no_permission": {"es": "No tienes permiso para esta seccion.", "en": "You do not have permission for this section."},
+    "admin_only": {"es": "Solo admin puede administrar usuarios.", "en": "Only admin can manage users."},
+    "save": {"es": "Guardar", "en": "Save"},
+    "save_changes": {"es": "Guardar cambios", "en": "Save changes"},
+    "download_excel": {"es": "Descargar Excel", "en": "Download Excel"},
+    "dashboard": {"es": "Dashboard", "en": "Dashboard"},
+    "no_assignments_yet": {"es": "Todavia no hay asignaciones.", "en": "There are no assignments yet."},
+    "open_assignments": {"es": "Asignaciones abiertas", "en": "Open assignments"},
+    "completed": {"es": "Terminadas", "en": "Completed"},
+    "avg_progress": {"es": "Avance promedio", "en": "Average progress"},
+    "late": {"es": "Atrasadas", "en": "Late"},
+    "weekly_timeline": {"es": "Linea de tiempo semanal", "en": "Weekly timeline"},
+    "monthly_projection": {"es": "Proyeccion mensual", "en": "Monthly projection"},
+    "assignment_progress": {"es": "Avance por asignacion", "en": "Progress by assignment"},
+    "estimated_vs_actual": {"es": "Tiempo estimado vs real reportado", "en": "Estimated vs reported time"},
+    "detail": {"es": "Detalle", "en": "Detail"},
+    "my_progress": {"es": "Mis avances", "en": "My progress"},
+    "no_my_assignments": {"es": "No tienes asignaciones.", "en": "You have no assignments."},
+    "no_open_assignments": {"es": "No tienes asignaciones abiertas.", "en": "You have no open assignments."},
+    "assignment": {"es": "Asignacion", "en": "Assignment"},
+    "progress": {"es": "Avance", "en": "Progress"},
+    "pending": {"es": "Pendiente", "en": "Pending"},
+    "remaining_time": {"es": "Tiempo pendiente est.", "en": "Estimated remaining time"},
+    "date": {"es": "Fecha", "en": "Date"},
+    "minutes_worked": {"es": "Minutos trabajados", "en": "Minutes worked"},
+    "blocker_reason": {"es": "Bloqueo o motivo de atraso", "en": "Blocker or delay reason"},
+    "comment": {"es": "Comentario", "en": "Comment"},
+    "save_progress": {"es": "Guardar avance", "en": "Save progress"},
+    "progress_required": {
+        "es": "Registra unidades, minutos o un bloqueo.",
+        "en": "Enter units, minutes, or a blocker.",
+    },
+    "progress_saved": {"es": "Avance guardado.", "en": "Progress saved."},
+    "history": {"es": "Historial", "en": "History"},
+    "assignments": {"es": "Asignaciones", "en": "Assignments"},
+    "need_users_templates": {
+        "es": "Necesitas usuarios y actividades activas para asignar trabajo.",
+        "en": "You need users and active activities before assigning work.",
+    },
+    "assignment_title": {"es": "Titulo de asignacion", "en": "Assignment title"},
+    "activity": {"es": "Actividad", "en": "Activity"},
+    "responsible": {"es": "Responsable", "en": "Owner"},
+    "group_assignment": {"es": "Asignacion grupal", "en": "Group assignment"},
+    "group_members": {"es": "Miembros del grupo", "en": "Group members"},
+    "total_quantity": {"es": "Cantidad total", "en": "Total quantity"},
+    "effective_hours": {"es": "Horas efectivas por dia para estimar", "en": "Effective hours per day for estimates"},
+    "priority": {"es": "Prioridad", "en": "Priority"},
+    "use_due_date": {"es": "Usar fecha compromiso", "en": "Use due date"},
+    "due_date": {"es": "Fecha compromiso", "en": "Due date"},
+    "notes": {"es": "Notas", "en": "Notes"},
+    "create_assignment": {"es": "Crear asignacion", "en": "Create assignment"},
+    "write_title": {"es": "Escribe un titulo.", "en": "Enter a title."},
+    "assignment_created": {"es": "Asignacion creada.", "en": "Assignment created."},
+    "current_assignments": {"es": "Asignaciones actuales", "en": "Current assignments"},
+    "no_created_assignments": {"es": "Todavia no hay asignaciones creadas.", "en": "No assignments have been created yet."},
+    "open": {"es": "Abiertas", "en": "Open"},
+    "historical": {"es": "Historico", "en": "History"},
+    "edit_assignment": {"es": "Editar asignacion", "en": "Edit assignment"},
+    "cancel_assignment": {"es": "Cancelar asignacion", "en": "Cancel assignment"},
+    "status": {"es": "Estatus", "en": "Status"},
+    "new_status": {"es": "Nuevo estatus", "en": "New status"},
+    "self_assign": {"es": "Autoasignar", "en": "Self-assign"},
+    "self_assign_caption": {
+        "es": "Elige una actividad activa del catalogo y crea una asignacion para ti.",
+        "en": "Choose an active catalog activity and create an assignment for yourself.",
+    },
+    "catalog_activity": {"es": "Actividad del catalogo", "en": "Catalog activity"},
+    "self_assign_submit": {"es": "Autoasignarme", "en": "Assign to me"},
+    "self_assigned": {"es": "Actividad autoasignada.", "en": "Activity assigned to you."},
+    "catalog": {"es": "Catalogo de actividades", "en": "Activity catalog"},
+    "activity_es": {"es": "Actividad en espanol", "en": "Activity in Spanish"},
+    "activity_en": {"es": "Actividad en ingles", "en": "Activity in English"},
+    "unit_es": {"es": "Unidad en espanol", "en": "Unit in Spanish"},
+    "unit_en": {"es": "Unidad en ingles", "en": "Unit in English"},
+    "setup_minutes": {"es": "Minutos fijos/preparacion", "en": "Fixed/setup minutes"},
+    "minutes_per_unit": {"es": "Minutos por unidad", "en": "Minutes per unit"},
+    "difficulty_factor": {"es": "Factor de dificultad", "en": "Difficulty factor"},
+    "standard_notes_es": {"es": "Notas del estandar en espanol", "en": "Standard notes in Spanish"},
+    "standard_notes_en": {"es": "Notas del estandar en ingles", "en": "Standard notes in English"},
+    "save_activity": {"es": "Guardar actividad", "en": "Save activity"},
+    "activity_required": {
+        "es": "Actividad y unidad en espanol son obligatorias.",
+        "en": "Activity and unit in Spanish are required.",
+    },
+    "activity_saved": {"es": "Actividad guardada.", "en": "Activity saved."},
+    "activity_updated": {"es": "Actividad actualizada.", "en": "Activity updated."},
+    "activity_exists": {"es": "Ya existe una actividad con ese nombre.", "en": "An activity with that name already exists."},
+    "other_activity_exists": {"es": "Ya existe otra actividad con ese nombre.", "en": "Another activity with that name already exists."},
+    "edit_activity": {"es": "Editar actividad existente", "en": "Edit existing activity"},
+    "active": {"es": "Activa", "en": "Active"},
+    "incidents": {"es": "Incidentes", "en": "Incidents"},
+    "incidents_caption": {
+        "es": "Registra tiempo no productivo como meetings, capacitacion, bloqueos u otros eventos.",
+        "en": "Log non-productive time such as meetings, training, blockers, or other events.",
+    },
+    "register_for": {"es": "Registrar para", "en": "Register for"},
+    "type": {"es": "Tipo", "en": "Type"},
+    "title": {"es": "Titulo", "en": "Title"},
+    "minutes": {"es": "Minutos", "en": "Minutes"},
+    "save_incident": {"es": "Guardar incidente", "en": "Save incident"},
+    "minutes_required": {"es": "Registra minutos mayores a cero.", "en": "Enter minutes greater than zero."},
+    "incident_saved": {"es": "Incidente guardado.", "en": "Incident saved."},
+    "last_incidents": {"es": "Ultimos incidentes", "en": "Latest incidents"},
+    "reports": {"es": "Reportes", "en": "Reports"},
+    "reports_caption": {
+        "es": "Cortes semanales y mensuales con avances, horas productivas e incidentes.",
+        "en": "Weekly and monthly cuts with progress, productive hours, and incidents.",
+    },
+    "period": {"es": "Periodo", "en": "Period"},
+    "period_date": {"es": "Fecha dentro del periodo", "en": "Date within period"},
+    "all": {"es": "Todos", "en": "All"},
+    "productive_hours": {"es": "Horas productivas", "en": "Productive hours"},
+    "incident_hours": {"es": "Horas incidentes", "en": "Incident hours"},
+    "training": {"es": "Capacitacion", "en": "Training"},
+    "summary_by_owner": {"es": "Resumen por responsable", "en": "Summary by owner"},
+    "incidents_by_type": {"es": "Incidentes por tipo", "en": "Incidents by type"},
+    "download_report": {"es": "Descargar reporte Excel", "en": "Download report Excel"},
+}
 
 px.defaults.template = "plotly_white"
 px.defaults.color_discrete_sequence = [
@@ -62,6 +231,52 @@ px.defaults.color_discrete_sequence = [
     "#8a6f2a",
     "#6b7280",
 ]
+
+
+def current_lang() -> str:
+    language = st.session_state.get("language", DEFAULT_LANGUAGE)
+    return language if language in LANGUAGES else DEFAULT_LANGUAGE
+
+
+def t(key: str) -> str:
+    values = I18N.get(key)
+    if not values:
+        return key
+    return values.get(current_lang()) or values.get(DEFAULT_LANGUAGE) or key
+
+
+def option_label(value: object) -> str:
+    text = str(value)
+    values = OPTION_LABELS.get(text)
+    if not values:
+        return text
+    return values.get(current_lang()) or values.get(DEFAULT_LANGUAGE) or text
+
+
+def localized_text(es_value: object, en_value: object = "") -> str:
+    es_text = "" if es_value is None else str(es_value)
+    en_text = "" if en_value is None else str(en_value)
+    if current_lang() == "en" and en_text.strip():
+        return en_text
+    return es_text
+
+
+def localized_template_label(row: sqlite3.Row) -> str:
+    name = localized_text(row["name"], row["name_en"] if "name_en" in row.keys() else "")
+    unit = localized_text(
+        row["unit_name"], row["unit_name_en"] if "unit_name_en" in row.keys() else ""
+    )
+    return f"{name} - {t('unit_es').split(' ')[0].lower()}: {unit}"
+
+
+def localize_option_values(df: pd.DataFrame) -> pd.DataFrame:
+    if df.empty:
+        return df
+    mapping = {
+        value: labels.get(current_lang(), labels.get(DEFAULT_LANGUAGE, value))
+        for value, labels in OPTION_LABELS.items()
+    }
+    return df.replace(mapping)
 
 
 def get_conn() -> sqlite3.Connection:
@@ -123,12 +338,15 @@ def init_db() -> None:
             CREATE TABLE IF NOT EXISTS activity_templates (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL UNIQUE,
+                name_en TEXT NOT NULL DEFAULT '',
                 unit_name TEXT NOT NULL,
+                unit_name_en TEXT NOT NULL DEFAULT '',
                 setup_minutes REAL NOT NULL DEFAULT 0,
                 minutes_per_unit REAL NOT NULL DEFAULT 1,
                 difficulty_factor REAL NOT NULL DEFAULT 1,
                 active INTEGER NOT NULL DEFAULT 1,
                 notes TEXT NOT NULL DEFAULT '',
+                notes_en TEXT NOT NULL DEFAULT '',
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
 
@@ -252,6 +470,23 @@ def init_db() -> None:
                 "ALTER TABLE assignments ADD COLUMN is_group INTEGER NOT NULL DEFAULT 0"
             )
 
+        template_columns = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(activity_templates)").fetchall()
+        }
+        if "name_en" not in template_columns:
+            conn.execute(
+                "ALTER TABLE activity_templates ADD COLUMN name_en TEXT NOT NULL DEFAULT ''"
+            )
+        if "unit_name_en" not in template_columns:
+            conn.execute(
+                "ALTER TABLE activity_templates ADD COLUMN unit_name_en TEXT NOT NULL DEFAULT ''"
+            )
+        if "notes_en" not in template_columns:
+            conn.execute(
+                "ALTER TABLE activity_templates ADD COLUMN notes_en TEXT NOT NULL DEFAULT ''"
+            )
+
         admin_exists = conn.execute(
             "SELECT 1 FROM users WHERE username = 'admin'"
         ).fetchone()
@@ -271,25 +506,31 @@ def init_db() -> None:
             conn.executemany(
                 """
                 INSERT INTO activity_templates
-                    (name, unit_name, setup_minutes, minutes_per_unit, difficulty_factor, notes)
-                VALUES (?, ?, ?, ?, ?, ?)
+                    (name, name_en, unit_name, unit_name_en, setup_minutes, minutes_per_unit, difficulty_factor, notes, notes_en)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 [
                     (
                         "Revision de etiquetas",
+                        "Label review",
+                        "SKU",
                         "SKU",
                         20,
                         2.5,
                         1,
                         "Ejemplo inicial editable.",
+                        "Editable initial example.",
                     ),
                     (
                         "Carga de evidencia",
+                        "Evidence upload",
                         "archivo",
+                        "file",
                         10,
                         4,
                         1,
                         "Ejemplo inicial editable.",
+                        "Editable initial example.",
                     ),
                 ],
             )
@@ -297,16 +538,19 @@ def init_db() -> None:
         conn.execute(
             """
             INSERT OR IGNORE INTO activity_templates
-                (name, unit_name, setup_minutes, minutes_per_unit, difficulty_factor, notes)
-            VALUES (?, ?, ?, ?, ?, ?)
+                (name, name_en, unit_name, unit_name_en, setup_minutes, minutes_per_unit, difficulty_factor, notes, notes_en)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 "Revision informacion ingenieria etiqueta",
+                "Engineering label information review",
+                "SKU",
                 "SKU",
                 0,
                 84,
                 1,
                 "Estandar piloto basado en MASTER ETIQUETAS: 5 SKU por persona por dia, asumiendo 7 horas efectivas. Recalcular tras 2 semanas con minutos reales.",
+                "Pilot standard based on MASTER ETIQUETAS: 5 SKUs per person per day, assuming 7 effective hours. Recalculate after 2 weeks with real minutes.",
             ),
         )
 
@@ -487,13 +731,15 @@ def sync_assignment_members(
 
 
 def priority_styler(df: pd.DataFrame):
-    if df.empty or "Prioridad" not in df.columns:
+    priority_columns = [column for column in ("Prioridad", "Priority", t("priority")) if column in df.columns]
+    if df.empty or not priority_columns:
         return df
+    priority_column = priority_columns[0]
 
     def style_row(row: pd.Series) -> list[str]:
-        priority = str(row.get("Prioridad", "")).lower()
+        priority = str(row.get(priority_column, "")).lower()
         style = PRIORITY_CELL_STYLES.get(priority, "")
-        return [style if column == "Prioridad" else "" for column in row.index]
+        return [style if column == priority_column else "" for column in row.index]
 
     return df.style.apply(style_row, axis=1)
 
@@ -608,7 +854,9 @@ def render_notifications(df: pd.DataFrame, viewer_role: str) -> None:
             alerts.append(
                 (
                     "info",
-                    f"Nueva asignacion: {row.title} para {row.responsable}.",
+                    f"Nueva asignacion: {row.title} para {row.responsable}."
+                    if current_lang() == "es"
+                    else f"New assignment: {row.title} for {row.responsable}.",
                 )
             )
 
@@ -618,14 +866,18 @@ def render_notifications(df: pd.DataFrame, viewer_role: str) -> None:
                 alerts.append(
                     (
                         "error",
-                        f"Vencida: {row.title} debio terminar el {due.isoformat()} y va en {progress:.1f}%.",
+                        f"Vencida: {row.title} debio terminar el {due.isoformat()} y va en {progress:.1f}%."
+                        if current_lang() == "es"
+                        else f"Overdue: {row.title} was due on {due.isoformat()} and is at {progress:.1f}%.",
                     )
                 )
             elif days_left <= 2 and progress < 100:
                 alerts.append(
                     (
                         "warning",
-                        f"Por vencer: {row.title} termina el {due.isoformat()} y va en {progress:.1f}%.",
+                        f"Por vencer: {row.title} termina el {due.isoformat()} y va en {progress:.1f}%."
+                        if current_lang() == "es"
+                        else f"Due soon: {row.title} is due on {due.isoformat()} and is at {progress:.1f}%.",
                     )
                 )
 
@@ -633,14 +885,16 @@ def render_notifications(df: pd.DataFrame, viewer_role: str) -> None:
             alerts.append(
                 (
                     "warning",
-                    f"Tiempo casi agotado: {row.title} lleva {row.worked_hours:.1f}h de {row.expected_hours:.1f}h estimadas.",
+                    f"Tiempo casi agotado: {row.title} lleva {row.worked_hours:.1f}h de {row.expected_hours:.1f}h estimadas."
+                    if current_lang() == "es"
+                    else f"Time almost used up: {row.title} has {row.worked_hours:.1f}h reported out of {row.expected_hours:.1f}h estimated.",
                 )
             )
 
     if not alerts:
         return
 
-    st.subheader("Avisos")
+    st.subheader("Avisos" if current_lang() == "es" else "Alerts")
     max_alerts = 8 if viewer_role in ("admin", "jefe") else 5
     for level, message in alerts[:max_alerts]:
         if level == "error":
@@ -696,20 +950,43 @@ def monthly_projection_df(anchor: date, user_filter: int | None = None) -> pd.Da
 def render_monthly_projection(anchor: date, user_filter: int | None = None) -> None:
     projection = monthly_projection_df(anchor, user_filter)
     start, end = month_bounds(anchor)
-    st.caption(f"Mes proyectado: {start.isoformat()} a {end.isoformat()}")
+    st.caption(
+        f"Mes proyectado: {start.isoformat()} a {end.isoformat()}"
+        if current_lang() == "es"
+        else f"Projected month: {start.isoformat()} to {end.isoformat()}"
+    )
 
     if projection.empty:
-        st.info("Todavia no hay avances este mes para proyectar.")
+        st.info(
+            "Todavia no hay avances este mes para proyectar."
+            if current_lang() == "es"
+            else "There is no progress this month to project yet."
+        )
         return
 
+    projection_display = projection.rename(
+        columns={
+            "Responsable": t("responsible"),
+            "Unidades actuales": "Current units" if current_lang() == "en" else "Unidades actuales",
+            "Horas actuales": "Current hours" if current_lang() == "en" else "Horas actuales",
+            "Promedio diario": "Daily average" if current_lang() == "en" else "Promedio diario",
+            "Proyeccion mensual": "Monthly projection" if current_lang() == "en" else "Proyeccion mensual",
+            "Dias habiles mes": "Business days" if current_lang() == "en" else "Dias habiles mes",
+        }
+    )
+    current_hours_col = "Current hours" if current_lang() == "en" else "Horas actuales"
+    daily_avg_col = "Daily average" if current_lang() == "en" else "Promedio diario"
+    monthly_projection_col = (
+        "Monthly projection" if current_lang() == "en" else "Proyeccion mensual"
+    )
     st.dataframe(
-        projection,
+        projection_display,
         use_container_width=True,
         hide_index=True,
         column_config={
-            "Horas actuales": st.column_config.NumberColumn(format="%.2f"),
-            "Promedio diario": st.column_config.NumberColumn(format="%.2f"),
-            "Proyeccion mensual": st.column_config.NumberColumn(format="%.2f"),
+            current_hours_col: st.column_config.NumberColumn(format="%.2f"),
+            daily_avg_col: st.column_config.NumberColumn(format="%.2f"),
+            monthly_projection_col: st.column_config.NumberColumn(format="%.2f"),
         },
     )
     fig = px.bar(
@@ -717,9 +994,15 @@ def render_monthly_projection(anchor: date, user_filter: int | None = None) -> N
         x="Responsable",
         y=["Unidades actuales", "Proyeccion mensual"],
         barmode="group",
-        labels={"value": "Unidades", "variable": "Indicador"},
+        labels={
+            "value": "Units" if current_lang() == "en" else "Unidades",
+            "variable": "Indicator" if current_lang() == "en" else "Indicador",
+        },
     )
-    fig.update_layout(margin=dict(l=0, r=0, t=10, b=0), yaxis_title="Unidades")
+    fig.update_layout(
+        margin=dict(l=0, r=0, t=10, b=0),
+        yaxis_title="Units" if current_lang() == "en" else "Unidades",
+    )
     st.plotly_chart(fig, use_container_width=True)
 
 
@@ -740,10 +1023,14 @@ def render_estimated_vs_actual(df: pd.DataFrame) -> None:
             y=chart_df["label"],
             x=chart_df["expected_hours"],
             orientation="h",
-            name="Tiempo estimado",
+            name="Tiempo estimado" if current_lang() == "es" else "Estimated time",
             marker_color="#d8d2c4",
             opacity=0.75,
-            hovertemplate="%{y}<br>Estimado: %{x:.2f} h<extra></extra>",
+            hovertemplate=(
+                "%{y}<br>Estimado: %{x:.2f} h<extra></extra>"
+                if current_lang() == "es"
+                else "%{y}<br>Estimated: %{x:.2f} h<extra></extra>"
+            ),
         )
     )
     fig.add_trace(
@@ -751,16 +1038,20 @@ def render_estimated_vs_actual(df: pd.DataFrame) -> None:
             y=chart_df["label"],
             x=chart_df["worked_hours"],
             orientation="h",
-            name="Tiempo real reportado",
+            name="Tiempo real reportado" if current_lang() == "es" else "Reported actual time",
             marker_color="#d71920",
-            hovertemplate="%{y}<br>Real reportado: %{x:.2f} h<extra></extra>",
+            hovertemplate=(
+                "%{y}<br>Real reportado: %{x:.2f} h<extra></extra>"
+                if current_lang() == "es"
+                else "%{y}<br>Reported actual: %{x:.2f} h<extra></extra>"
+            ),
         )
     )
     fig.update_layout(
         barmode="overlay",
         height=max(360, 34 * len(chart_df)),
         margin=dict(l=0, r=0, t=10, b=0),
-        xaxis_title="Horas",
+        xaxis_title="Horas" if current_lang() == "es" else "Hours",
         yaxis_title="",
         legend_title="",
     )
@@ -831,7 +1122,11 @@ def assignment_metrics_df(user_filter: int | None = None) -> pd.DataFrame:
             COALESCE(ms.member_count, 0) AS member_count,
             COALESCE(ms.members, '') AS members,
             t.name AS actividad,
+            t.name_en AS actividad_en,
             t.unit_name,
+            t.unit_name_en,
+            t.notes AS actividad_notas,
+            t.notes_en AS actividad_notas_en,
             t.setup_minutes,
             t.minutes_per_unit,
             t.difficulty_factor,
@@ -881,6 +1176,17 @@ def assignment_metrics_df(user_filter: int | None = None) -> pd.DataFrame:
     if df.empty:
         return df
 
+    if "actividad_en" in df.columns:
+        df["actividad"] = [
+            localized_text(es_value, en_value)
+            for es_value, en_value in zip(df["actividad"], df["actividad_en"])
+        ]
+    if "unit_name_en" in df.columns:
+        df["unit_name"] = [
+            localized_text(es_value, en_value)
+            for es_value, en_value in zip(df["unit_name"], df["unit_name_en"])
+        ]
+
     df["expected_minutes"] = (
         df["setup_minutes"]
         + df["total_units"] * df["minutes_per_unit"] * df["difficulty_factor"]
@@ -925,7 +1231,8 @@ def period_bounds(period_type: str, anchor: date) -> tuple[date, date, str]:
     if period_type == "Semana":
         start = week_start(anchor)
         end = start + timedelta(days=6)
-        label = f"Semana {start.isoformat()} a {end.isoformat()}"
+        connector = "to" if current_lang() == "en" else "a"
+        label = f"{option_label('Semana')} {start.isoformat()} {connector} {end.isoformat()}"
         return start, end, label
 
     start = anchor.replace(day=1)
@@ -934,7 +1241,7 @@ def period_bounds(period_type: str, anchor: date) -> tuple[date, date, str]:
     else:
         next_month = start.replace(month=start.month + 1, day=1)
     end = next_month - timedelta(days=1)
-    label = f"Mes {start.strftime('%Y-%m')}"
+    label = f"{option_label('Mes')} {start.strftime('%Y-%m')}"
     return start, end, label
 
 
@@ -945,6 +1252,13 @@ def period_progress_df(start: date, end: date, user_filter: int | None = None) -
         where_user = "AND p.user_id = ?"
         params.append(user_filter)
 
+    activity_expr = "COALESCE(NULLIF(t.name_en, ''), t.name)" if current_lang() == "en" else "t.name"
+    unit_expr = (
+        "COALESCE(NULLIF(t.unit_name_en, ''), t.unit_name)"
+        if current_lang() == "en"
+        else "t.unit_name"
+    )
+
     return query_df(
         f"""
         SELECT
@@ -954,8 +1268,8 @@ def period_progress_df(start: date, end: date, user_filter: int | None = None) -
             a.title AS Asignacion,
             a.priority AS Prioridad,
             CASE WHEN a.is_group = 1 THEN 'grupal' ELSE 'individual' END AS Tipo_asignacion,
-            t.name AS Actividad,
-            t.unit_name AS Unidad,
+            {activity_expr} AS Actividad,
+            {unit_expr} AS Unidad,
             p.units_done AS Unidades,
             p.minutes_worked AS Minutos,
             p.blocker AS Bloqueo,
@@ -1045,7 +1359,11 @@ def build_period_summary(progress_df: pd.DataFrame, incidents_df: pd.DataFrame) 
 def render_weekly_timeline(start: date, end: date, user_filter: int | None = None) -> None:
     assignments = assignment_metrics_df(user_filter)
     if assignments.empty:
-        st.info("No hay asignaciones para mostrar en la semana.")
+        st.info(
+            "No hay asignaciones para mostrar en la semana."
+            if current_lang() == "es"
+            else "There are no assignments to show this week."
+        )
         return
 
     rows = []
@@ -1080,24 +1398,28 @@ def render_weekly_timeline(start: date, end: date, user_filter: int | None = Non
         )
 
     if not rows:
-        st.info("No hay asignaciones activas dentro de esta semana.")
+        st.info(
+            "No hay asignaciones activas dentro de esta semana."
+            if current_lang() == "es"
+            else "There are no active assignments inside this week."
+        )
         return
 
     timeline_df = pd.DataFrame(rows)
+    timeline_df = localize_option_values(timeline_df)
     fig = px.timeline(
         timeline_df,
         x_start="Inicio",
         x_end="Fin",
         y="Asignacion",
         color="Prioridad",
-        color_discrete_map=PRIORITY_COLOR_MAP,
         hover_data=["Estatus", "Avance", "Responsable", "Tipo"],
     )
     fig.update_yaxes(autorange="reversed")
     fig.update_layout(
         height=max(360, 38 * len(timeline_df)),
         margin=dict(l=0, r=0, t=10, b=0),
-        xaxis_title="Semana",
+        xaxis_title=option_label("Semana"),
         yaxis_title="",
     )
     st.plotly_chart(fig, use_container_width=True)
@@ -1113,20 +1435,29 @@ def render_weekly_timeline(start: date, end: date, user_filter: int | None = Non
             y="Unidades",
             color="Responsable",
             barmode="stack",
-            labels={"Fecha": "Dia", "Unidades": "Unidades"},
+            labels={
+                "Fecha": "Day" if current_lang() == "en" else "Dia",
+                "Unidades": "Units" if current_lang() == "en" else "Unidades",
+            },
         )
         day_fig.update_layout(margin=dict(l=0, r=0, t=10, b=0))
         st.plotly_chart(day_fig, use_container_width=True)
 
 
 def render_login() -> None:
-    st.title("Control de actividades")
-    st.caption("Control interno de avances, tiempos y actividades.")
+    st.selectbox(
+        "Idioma / Language",
+        options=list(LANGUAGES),
+        format_func=lambda code: LANGUAGES[code],
+        key="language",
+    )
+    st.title(t("app_title"))
+    st.caption(t("app_caption"))
 
     with st.form("login_form"):
-        username = st.text_input("Usuario")
-        password = st.text_input("Contrasena", type="password")
-        submitted = st.form_submit_button("Entrar", use_container_width=True)
+        username = st.text_input(t("user"))
+        password = st.text_input(t("password"), type="password")
+        submitted = st.form_submit_button(t("login"), use_container_width=True)
 
     if submitted:
         user = authenticate(username, password)
@@ -1134,24 +1465,35 @@ def render_login() -> None:
             st.session_state.user = dict(user)
             st.rerun()
         else:
-            st.error("Usuario o contrasena incorrectos.")
+            st.error(t("bad_login"))
 
 
 def render_sidebar() -> str:
     user = current_user()
     assert user is not None
 
-    st.sidebar.title("Actividades")
+    st.sidebar.title(t("app_title"))
     st.sidebar.caption(f"{user['full_name']} - {user['role']}")
+    st.sidebar.selectbox(
+        t("language"),
+        options=list(LANGUAGES),
+        format_func=lambda code: LANGUAGES[code],
+        key="language",
+    )
 
-    menu = ["Dashboard", "Mis avances", "Autoasignar", "Incidentes", "Reportes"]
+    menu = ["dashboard", "progress", "self_assign", "incidents", "reports"]
     if user["role"] in ("admin", "jefe"):
-        menu.extend(["Asignaciones", "Catalogo", "Auditoria"])
+        menu.extend(["assignments", "catalog", "audit"])
     if user["role"] == "admin":
-        menu.append("Usuarios")
+        menu.append("users")
 
-    selected = st.sidebar.radio("Menu", menu, label_visibility="collapsed")
-    if st.sidebar.button("Salir", use_container_width=True):
+    selected = st.sidebar.radio(
+        t("menu"),
+        menu,
+        label_visibility="collapsed",
+        format_func=lambda key: t(f"menu.{key}"),
+    )
+    if st.sidebar.button(t("logout"), use_container_width=True):
         st.session_state.clear()
         st.rerun()
     return selected
@@ -1161,36 +1503,36 @@ def render_dashboard() -> None:
     user = current_user()
     assert user is not None
 
-    st.title("Dashboard")
+    st.title(t("dashboard"))
     user_filter = user["id"] if user["role"] == "usuario" else None
     df = assignment_metrics_df(user_filter)
 
     if df.empty:
-        st.warning("Todavia no hay asignaciones.")
+        st.warning(t("no_assignments_yet"))
         return
 
     active = df[~df["status"].isin(["terminada", "cancelada"])]
     done = df[df["status"] == "terminada"]
 
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Asignaciones abiertas", len(active))
-    col2.metric("Terminadas", len(done))
-    col3.metric("Avance promedio", f"{df['progress_pct'].mean():.1f}%")
-    col4.metric("Atrasadas", int(df["is_late"].sum()))
+    col1.metric(t("open_assignments"), len(active))
+    col2.metric(t("completed"), len(done))
+    col3.metric(t("avg_progress"), f"{df['progress_pct'].mean():.1f}%")
+    col4.metric(t("late"), int(df["is_late"].sum()))
 
     render_notifications(df, user["role"])
 
-    st.subheader("Linea de tiempo semanal")
-    week_anchor = st.date_input("Semana del dashboard", value=date.today(), key="dashboard_week")
+    st.subheader(t("weekly_timeline"))
+    week_anchor = st.date_input(t("weekly_timeline"), value=date.today(), key="dashboard_week")
     week_start_date, week_end_date, week_label = period_bounds("Semana", week_anchor)
     st.caption(week_label)
     render_weekly_timeline(week_start_date, week_end_date, user_filter)
 
-    st.subheader("Proyeccion mensual")
-    projection_anchor = st.date_input("Mes de proyeccion", value=date.today(), key="dashboard_month")
+    st.subheader(t("monthly_projection"))
+    projection_anchor = st.date_input(t("monthly_projection"), value=date.today(), key="dashboard_month")
     render_monthly_projection(projection_anchor, user_filter)
 
-    st.subheader("Avance por asignacion")
+    st.subheader(t("assignment_progress"))
     chart_df = df[["title", "responsable", "progress_pct", "status"]].copy()
     chart_df["asignacion"] = chart_df["title"] + " - " + chart_df["responsable"]
     fig = px.bar(
@@ -1200,15 +1542,22 @@ def render_dashboard() -> None:
         color="status",
         orientation="h",
         range_x=[0, 100],
-        labels={"progress_pct": "Avance %", "asignacion": ""},
+        labels={"progress_pct": f"{t('progress')} %", "asignacion": ""},
     )
     fig.update_layout(height=max(360, 34 * len(chart_df)), margin=dict(l=0, r=0, t=10, b=0))
     st.plotly_chart(fig, use_container_width=True)
 
-    st.subheader("Tiempo estimado vs real reportado")
+    st.subheader(t("estimated_vs_actual"))
     render_estimated_vs_actual(df)
 
-    st.subheader("Detalle")
+    st.subheader(t("detail"))
+    progress_col = f"{t('progress')} %"
+    expected_col = "Estimated h" if current_lang() == "en" else "Horas est."
+    worked_col = "Reported h" if current_lang() == "en" else "Horas reales"
+    remaining_hours_col = (
+        "Estimated remaining h" if current_lang() == "en" else "Horas pendientes est."
+    )
+    productivity_col = f"{'Productivity' if current_lang() == 'en' else 'Productividad'} %"
     display = df[
         [
             "title",
@@ -1230,39 +1579,40 @@ def render_dashboard() -> None:
         ]
     ].rename(
         columns={
-            "title": "Asignacion",
-            "responsable": "Responsable",
-            "actividad": "Actividad",
-            "unit_name": "Unidad",
+            "title": t("assignment"),
+            "responsable": t("responsible"),
+            "actividad": t("activity"),
+            "unit_name": "Unit" if current_lang() == "en" else "Unidad",
             "total_units": "Total",
-            "units_done": "Hecho",
-            "remaining_units": "Pendiente",
-            "progress_pct": "Avance %",
-            "expected_hours": "Horas est.",
-            "worked_hours": "Horas reales",
-            "estimated_remaining_hours": "Horas pendientes est.",
-            "productivity_pct": "Productividad %",
-            "priority": "Prioridad",
-            "status": "Estatus",
-            "due_date": "Fecha compromiso",
-            "ultimo_bloqueo": "Bloqueo",
+            "units_done": "Done" if current_lang() == "en" else "Hecho",
+            "remaining_units": t("pending"),
+            "progress_pct": progress_col,
+            "expected_hours": expected_col,
+            "worked_hours": worked_col,
+            "estimated_remaining_hours": remaining_hours_col,
+            "productivity_pct": productivity_col,
+            "priority": t("priority"),
+            "status": t("status"),
+            "due_date": t("due_date"),
+            "ultimo_bloqueo": "Blocker" if current_lang() == "en" else "Bloqueo",
         }
     )
+    display = localize_option_values(display)
     st.dataframe(
         priority_styler(display),
         use_container_width=True,
         hide_index=True,
         column_config={
-            "Avance %": st.column_config.ProgressColumn(
-                "Avance %",
+            progress_col: st.column_config.ProgressColumn(
+                progress_col,
                 min_value=0,
                 max_value=100,
                 format="%.1f%%",
             ),
-            "Horas est.": st.column_config.NumberColumn(format="%.2f"),
-            "Horas reales": st.column_config.NumberColumn(format="%.2f"),
-            "Horas pendientes est.": st.column_config.NumberColumn(format="%.2f"),
-            "Productividad %": st.column_config.NumberColumn(format="%.1f%%"),
+            expected_col: st.column_config.NumberColumn(format="%.2f"),
+            worked_col: st.column_config.NumberColumn(format="%.2f"),
+            remaining_hours_col: st.column_config.NumberColumn(format="%.2f"),
+            productivity_col: st.column_config.NumberColumn(format="%.1f%%"),
         },
     )
 
@@ -1271,7 +1621,7 @@ def render_dashboard() -> None:
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
         export_df.to_excel(writer, index=False, sheet_name="dashboard")
     st.download_button(
-        "Descargar Excel",
+        t("download_excel"),
         buffer.getvalue(),
         file_name=f"dashboard_actividades_{date.today().isoformat()}.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -1282,11 +1632,11 @@ def render_progress() -> None:
     user = current_user()
     assert user is not None
 
-    st.title("Mis avances")
+    st.title(t("my_progress"))
     assignments = assignment_metrics_df(user["id"])
 
     if assignments.empty:
-        st.warning("No tienes asignaciones.")
+        st.warning(t("no_my_assignments"))
         return
 
     render_notifications(assignments, user["role"])
@@ -1295,45 +1645,45 @@ def render_progress() -> None:
         ~assignments["status"].isin(["terminada", "cancelada"])
     ]
     if open_assignments.empty:
-        st.success("No tienes asignaciones abiertas.")
+        st.success(t("no_open_assignments"))
     else:
         labels = {
             int(row.id): f"{row.title} - {row.units_done:g}/{row.total_units:g} {row.unit_name} ({row.progress_pct:.1f}%)"
             for row in open_assignments.itertuples()
         }
         selected_id = st.selectbox(
-            "Asignacion",
+            t("assignment"),
             options=list(labels.keys()),
             format_func=lambda assignment_id: labels[assignment_id],
         )
         selected = open_assignments[open_assignments["id"] == selected_id].iloc[0]
 
         col1, col2, col3 = st.columns(3)
-        col1.metric("Avance", f"{selected['progress_pct']:.1f}%")
-        col2.metric("Pendiente", f"{selected['remaining_units']:g} {selected['unit_name']}")
-        col3.metric("Tiempo pendiente est.", f"{selected['estimated_remaining_hours']:.1f} h")
+        col1.metric(t("progress"), f"{selected['progress_pct']:.1f}%")
+        col2.metric(t("pending"), f"{selected['remaining_units']:g} {selected['unit_name']}")
+        col3.metric(t("remaining_time"), f"{selected['estimated_remaining_hours']:.1f} h")
 
         with st.form("progress_form", clear_on_submit=True):
-            entry_date = st.date_input("Fecha", value=date.today())
+            entry_date = st.date_input(t("date"), value=date.today())
             units_done = st.number_input(
-                f"{selected['unit_name']} terminados",
+                f"{selected['unit_name']} {'completed' if current_lang() == 'en' else 'terminados'}",
                 min_value=0.0,
                 max_value=float(selected["remaining_units"]),
                 step=1.0,
             )
             minutes_worked = st.number_input(
-                "Minutos trabajados",
+                t("minutes_worked"),
                 min_value=0.0,
                 step=15.0,
                 value=0.0,
             )
-            blocker = st.text_input("Bloqueo o motivo de atraso")
-            comment = st.text_area("Comentario")
-            submitted = st.form_submit_button("Guardar avance", use_container_width=True)
+            blocker = st.text_input(t("blocker_reason"))
+            comment = st.text_area(t("comment"))
+            submitted = st.form_submit_button(t("save_progress"), use_container_width=True)
 
         if submitted:
             if units_done <= 0 and minutes_worked <= 0 and not blocker.strip():
-                st.error("Registra unidades, minutos o un bloqueo.")
+                st.error(t("progress_required"))
             else:
                 progress_id = execute_returning_id(
                     """
@@ -1391,10 +1741,10 @@ def render_progress() -> None:
                         int(user["id"]),
                         "Avance registrado.",
                     )
-                st.success("Avance guardado.")
+                st.success(t("progress_saved"))
                 st.rerun()
 
-    st.subheader("Historial")
+    st.subheader(t("history"))
     history = query_df(
         """
         SELECT
@@ -1419,9 +1769,9 @@ def render_assignments() -> None:
     user = current_user()
     assert user is not None
 
-    st.title("Asignaciones")
+    st.title(t("assignments"))
     if not require_roles("admin", "jefe"):
-        st.error("No tienes permiso para esta seccion.")
+        st.error(t("no_permission"))
         return
 
     users = fetch_all(
@@ -1429,7 +1779,7 @@ def render_assignments() -> None:
     )
     templates = fetch_all(
         """
-        SELECT id, name, unit_name, setup_minutes, minutes_per_unit, difficulty_factor
+        SELECT id, name, name_en, unit_name, unit_name_en, setup_minutes, minutes_per_unit, difficulty_factor
         FROM activity_templates
         WHERE active = 1
         ORDER BY name
@@ -1437,53 +1787,53 @@ def render_assignments() -> None:
     )
 
     if not users or not templates:
-        st.warning("Necesitas usuarios y actividades activas para asignar trabajo.")
+        st.warning(t("need_users_templates"))
         return
 
     user_options = {
         int(row["id"]): f"{row['full_name']} ({row['username']})" for row in users
     }
     template_options = {
-        int(row["id"]): f"{row['name']} - unidad: {row['unit_name']}" for row in templates
+        int(row["id"]): localized_template_label(row) for row in templates
     }
 
     with st.form("assignment_form"):
-        title = st.text_input("Titulo de asignacion")
+        title = st.text_input(t("assignment_title"))
         template_id = st.selectbox(
-            "Actividad", options=list(template_options), format_func=template_options.get
+            t("activity"), options=list(template_options), format_func=template_options.get
         )
         assigned_to = st.selectbox(
-            "Responsable", options=list(user_options), format_func=user_options.get
+            t("responsible"), options=list(user_options), format_func=user_options.get
         )
-        is_group = st.checkbox("Asignacion grupal")
+        is_group = st.checkbox(t("group_assignment"))
         group_members = []
         if is_group:
             group_members = st.multiselect(
-                "Miembros del grupo",
+                t("group_members"),
                 options=list(user_options),
                 default=[assigned_to],
                 format_func=user_options.get,
             )
-        total_units = st.number_input("Cantidad total", min_value=1.0, step=1.0)
+        total_units = st.number_input(t("total_quantity"), min_value=1.0, step=1.0)
         daily_hours = st.number_input(
-            "Horas efectivas por dia para estimar", min_value=1.0, max_value=12.0, value=7.0, step=0.5
+            t("effective_hours"), min_value=1.0, max_value=12.0, value=7.0, step=0.5
         )
-        priority = st.selectbox("Prioridad", PRIORITIES)
-        has_due_date = st.checkbox("Usar fecha compromiso")
-        due_date_value = st.date_input("Fecha compromiso", value=date.today())
+        priority = st.selectbox(t("priority"), PRIORITIES, format_func=option_label)
+        has_due_date = st.checkbox(t("use_due_date"))
+        due_date_value = st.date_input(t("due_date"), value=date.today())
         due_date = due_date_value if has_due_date else None
-        notes = st.text_area("Notas")
-        submitted = st.form_submit_button("Crear asignacion", use_container_width=True)
+        notes = st.text_area(t("notes"))
+        submitted = st.form_submit_button(t("create_assignment"), use_container_width=True)
 
     if submitted:
         if not title.strip():
-            st.error("Escribe un titulo.")
+            st.error(t("write_title"))
         else:
             final_member_ids = sorted(
                 {int(assigned_to)} | {int(member) for member in group_members}
             )
             if is_group and not final_member_ids:
-                st.error("Selecciona al menos un miembro del grupo.")
+                st.error(t("group_members"))
                 return
 
             create_assignment(
@@ -1500,13 +1850,13 @@ def render_assignments() -> None:
                 member_ids=final_member_ids,
                 audit_notes="Asignacion creada.",
             )
-            st.success("Asignacion creada.")
+            st.success(t("assignment_created"))
             st.rerun()
 
-    st.subheader("Asignaciones actuales")
+    st.subheader(t("current_assignments"))
     df = assignment_metrics_df()
     if df.empty:
-        st.info("Todavia no hay asignaciones creadas.")
+        st.info(t("no_created_assignments"))
         return
 
     display_df = df[
@@ -1529,51 +1879,57 @@ def render_assignments() -> None:
     display_df["Tipo"] = display_df["is_group"].map(
         lambda value: "grupal" if int(value) else "individual"
     )
+    type_col = t("type")
+    progress_col = f"{t('progress')} %"
+    expected_col = "Estimated h" if current_lang() == "en" else "Horas est."
     display_df = display_df.rename(
         columns={
             "id": "ID",
-            "title": "Asignacion",
-            "responsable": "Responsable",
-            "actividad": "Actividad",
-            "members": "Miembros",
+            "Tipo": type_col,
+            "title": t("assignment"),
+            "responsable": t("responsible"),
+            "actividad": t("activity"),
+            "members": "Members" if current_lang() == "en" else "Miembros",
             "total_units": "Total",
-            "units_done": "Hecho",
-            "progress_pct": "Avance %",
-            "expected_hours": "Horas est.",
-            "status": "Estatus",
-            "priority": "Prioridad",
-            "due_date": "Fecha compromiso",
+            "units_done": "Done" if current_lang() == "en" else "Hecho",
+            "progress_pct": progress_col,
+            "expected_hours": expected_col,
+            "status": t("status"),
+            "priority": t("priority"),
+            "due_date": t("due_date"),
         }
     )
     display_df = display_df[
         [
             "ID",
-            "Asignacion",
-            "Tipo",
-            "Responsable",
-            "Miembros",
-            "Actividad",
+            t("assignment"),
+            type_col,
+            t("responsible"),
+            "Members" if current_lang() == "en" else "Miembros",
+            t("activity"),
             "Total",
-            "Hecho",
-            "Avance %",
-            "Horas est.",
-            "Estatus",
-            "Prioridad",
-            "Fecha compromiso",
+            "Done" if current_lang() == "en" else "Hecho",
+            progress_col,
+            expected_col,
+            t("status"),
+            t("priority"),
+            t("due_date"),
         ]
     ]
-    open_display = display_df[~display_df["Estatus"].isin(["terminada", "cancelada"])]
-    historical_display = display_df[display_df["Estatus"].isin(["terminada", "cancelada"])]
+    open_display = display_df[~display_df[t("status")].isin(["terminada", "cancelada"])]
+    historical_display = display_df[display_df[t("status")].isin(["terminada", "cancelada"])]
+    open_display = localize_option_values(open_display)
+    historical_display = localize_option_values(historical_display)
 
-    tab_open, tab_history = st.tabs(["Abiertas", "Historico"])
+    tab_open, tab_history = st.tabs([t("open"), t("historical")])
     with tab_open:
         st.dataframe(priority_styler(open_display), use_container_width=True, hide_index=True)
     with tab_history:
         st.dataframe(priority_styler(historical_display), use_container_width=True, hide_index=True)
 
-    with st.expander("Editar asignacion"):
+    with st.expander(t("edit_assignment")):
         selected_edit = st.selectbox(
-            "Asignacion a editar",
+            f"{t('assignment')} a editar" if current_lang() == "es" else "Assignment to edit",
             options=df["id"].tolist(),
             format_func=lambda assignment_id: df[df["id"] == assignment_id]["title"].iloc[0],
             key="edit_assignment_id",
@@ -1585,9 +1941,9 @@ def render_assignments() -> None:
             current_member_ids = [int(current["assigned_to"])]
 
         with st.form("edit_assignment_form"):
-            edit_title = st.text_input("Titulo", value=str(current["title"]))
+            edit_title = st.text_input(t("title"), value=str(current["title"]))
             edit_template = st.selectbox(
-                "Actividad",
+                t("activity"),
                 options=list(template_options),
                 format_func=template_options.get,
                 index=list(template_options).index(int(current["template_id"]))
@@ -1595,7 +1951,7 @@ def render_assignments() -> None:
                 else 0,
             )
             edit_assigned_to = st.selectbox(
-                "Responsable",
+                t("responsible"),
                 options=list(user_options),
                 format_func=user_options.get,
                 index=list(user_options).index(int(current["assigned_to"]))
@@ -1603,14 +1959,14 @@ def render_assignments() -> None:
                 else 0,
             )
             edit_is_group = st.checkbox(
-                "Asignacion grupal",
+                t("group_assignment"),
                 value=bool(current.get("is_group")),
                 key="edit_is_group",
             )
             edit_group_members = []
             if edit_is_group:
                 edit_group_members = st.multiselect(
-                    "Miembros del grupo",
+                    t("group_members"),
                     options=list(user_options),
                     default=[
                         member_id
@@ -1621,53 +1977,57 @@ def render_assignments() -> None:
                     key="edit_group_members",
                 )
             edit_total_units = st.number_input(
-                "Cantidad total",
+                t("total_quantity"),
                 min_value=1.0,
                 step=1.0,
                 value=float(current["total_units"]),
             )
             edit_daily_hours = st.number_input(
-                "Horas efectivas por dia para estimar",
+                t("effective_hours"),
                 min_value=1.0,
                 max_value=12.0,
                 value=float(current["daily_capacity_minutes"]) / 60,
                 step=0.5,
             )
             edit_priority = st.selectbox(
-                "Prioridad",
+                t("priority"),
                 PRIORITIES,
+                format_func=option_label,
                 index=PRIORITIES.index(current["priority"])
                 if current["priority"] in PRIORITIES
                 else 0,
             )
             edit_status = st.selectbox(
-                "Estatus",
+                t("status"),
                 STATUSES,
+                format_func=option_label,
                 index=STATUSES.index(current["status"])
                 if current["status"] in STATUSES
                 else 0,
             )
             edit_has_due = st.checkbox(
-                "Usar fecha compromiso",
+                t("use_due_date"),
                 value=bool(current.get("due_date")),
                 key="edit_due_checkbox",
             )
             edit_due_value = st.date_input(
-                "Fecha compromiso",
+                t("due_date"),
                 value=date.fromisoformat(current["due_date"])
                 if current.get("due_date")
                 else date.today(),
             )
-            edit_notes = st.text_area("Notas", value=str(current["notes"] or ""))
-            edit_reason = st.text_input("Motivo del cambio")
-            edit_submitted = st.form_submit_button("Guardar cambios", use_container_width=True)
+            edit_notes = st.text_area(t("notes"), value=str(current["notes"] or ""))
+            edit_reason = st.text_input("Motivo del cambio" if current_lang() == "es" else "Reason for change")
+            edit_submitted = st.form_submit_button(t("save_changes"), use_container_width=True)
 
         if edit_submitted:
             if not edit_title.strip():
-                st.error("El titulo no puede quedar vacio.")
+                st.error("El titulo no puede quedar vacio." if current_lang() == "es" else "The title cannot be empty.")
             elif edit_total_units < current_units_done:
                 st.error(
                     f"No puedes dejar total menor a lo ya capturado ({current_units_done:g})."
+                    if current_lang() == "es"
+                    else f"Total cannot be lower than what has already been captured ({current_units_done:g})."
                 )
             else:
                 edit_final_member_ids = sorted(
@@ -1675,7 +2035,7 @@ def render_assignments() -> None:
                     | {int(member) for member in edit_group_members}
                 )
                 if edit_is_group and not edit_final_member_ids:
-                    st.error("Selecciona al menos un miembro del grupo.")
+                    st.error("Selecciona al menos un miembro del grupo." if current_lang() == "es" else "Select at least one group member.")
                     return
 
                 before = assignment_snapshot(int(selected_edit))
@@ -1729,24 +2089,26 @@ def render_assignments() -> None:
                     notes=edit_reason,
                     actor_user_id=int(user["id"]),
                 )
-                st.success("Asignacion actualizada.")
+                st.success("Asignacion actualizada." if current_lang() == "es" else "Assignment updated.")
                 st.rerun()
 
-    with st.expander("Cancelar o borrar asignacion mal creada"):
+    with st.expander("Cancelar o borrar asignacion mal creada" if current_lang() == "es" else "Cancel or remove incorrect assignment"):
         selected_cancel = st.selectbox(
-            "Asignacion",
+            t("assignment"),
             options=df["id"].tolist(),
             format_func=lambda assignment_id: df[df["id"] == assignment_id]["title"].iloc[0],
             key="cancel_assignment_id",
         )
-        cancel_reason = st.text_input("Motivo", key="cancel_reason")
+        cancel_reason = st.text_input("Motivo" if current_lang() == "es" else "Reason", key="cancel_reason")
         confirm_cancel = st.checkbox(
-            "Confirmo que quiero cancelarla y sacarla de las abiertas",
+            "Confirmo que quiero cancelarla y sacarla de las abiertas"
+            if current_lang() == "es"
+            else "I confirm I want to cancel it and remove it from open assignments",
             key="confirm_cancel_assignment",
         )
-        if st.button("Cancelar asignacion", type="primary"):
+        if st.button(t("cancel_assignment"), type="primary"):
             if not confirm_cancel:
-                st.error("Marca la confirmacion para cancelar la asignacion.")
+                st.error("Marca la confirmacion para cancelar la asignacion." if current_lang() == "es" else "Check the confirmation box to cancel the assignment.")
             else:
                 set_assignment_status(
                     int(selected_cancel),
@@ -1754,30 +2116,30 @@ def render_assignments() -> None:
                     int(user["id"]),
                     cancel_reason.strip() or "Cancelada/borrada por asignacion incorrecta.",
                 )
-                st.success("Asignacion cancelada. Queda en historico.")
+                st.success("Asignacion cancelada. Queda en historico." if current_lang() == "es" else "Assignment cancelled. It remains in history.")
                 st.rerun()
 
-    with st.expander("Cambiar estatus de una asignacion"):
+    with st.expander("Cambiar estatus de una asignacion" if current_lang() == "es" else "Change assignment status"):
         if not df.empty:
             selected = st.selectbox(
-                "Asignacion",
+                t("assignment"),
                 options=df["id"].tolist(),
                 format_func=lambda assignment_id: df[df["id"] == assignment_id]["title"].iloc[0],
                 key="status_assignment",
             )
-            status = st.selectbox("Nuevo estatus", STATUSES)
-            status_reason = st.text_input("Motivo del cambio de estatus")
-            if st.button("Actualizar estatus"):
+            status = st.selectbox(t("new_status"), STATUSES, format_func=option_label)
+            status_reason = st.text_input("Motivo del cambio de estatus" if current_lang() == "es" else "Reason for status change")
+            if st.button("Actualizar estatus" if current_lang() == "es" else "Update status"):
                 set_assignment_status(
                     int(selected),
                     status,
                     int(user["id"]),
                     status_reason.strip(),
                 )
-                st.success("Estatus actualizado.")
+                st.success("Estatus actualizado." if current_lang() == "es" else "Status updated.")
                 st.rerun()
 
-    with st.expander("Historial de estatus"):
+    with st.expander("Historial de estatus" if current_lang() == "es" else "Status history"):
         history = query_df(
             """
             SELECT
@@ -1801,51 +2163,58 @@ def render_self_assign() -> None:
     user = current_user()
     assert user is not None
 
-    st.title("Autoasignar")
-    st.caption("Elige una actividad activa del catalogo y crea una asignacion para ti.")
+    st.title(t("self_assign"))
+    st.caption(t("self_assign_caption"))
 
     templates = fetch_all(
         """
-        SELECT id, name, unit_name, setup_minutes, minutes_per_unit, difficulty_factor, notes
+        SELECT id, name, name_en, unit_name, unit_name_en, setup_minutes, minutes_per_unit, difficulty_factor, notes, notes_en
         FROM activity_templates
         WHERE active = 1
         ORDER BY name
         """
     )
     if not templates:
-        st.warning("No hay actividades activas en el catalogo.")
+        st.warning("No hay actividades activas en el catalogo." if current_lang() == "es" else "There are no active catalog activities.")
         return
 
     template_options = {
-        int(row["id"]): f"{row['name']} - unidad: {row['unit_name']}" for row in templates
+        int(row["id"]): localized_template_label(row) for row in templates
     }
 
     with st.form("self_assign_form"):
         template_id = st.selectbox(
-            "Actividad del catalogo",
+            t("catalog_activity"),
             options=list(template_options),
             format_func=template_options.get,
         )
         selected_template = next(row for row in templates if int(row["id"]) == int(template_id))
-        default_title = f"{selected_template['name']} - {user['full_name']}"
-        title = st.text_input("Titulo", value=default_title)
+        selected_name = localized_text(selected_template["name"], selected_template["name_en"])
+        selected_unit = localized_text(selected_template["unit_name"], selected_template["unit_name_en"])
+        default_title = f"{selected_name} - {user['full_name']}"
+        title = st.text_input(t("title"), value=default_title)
         total_units = st.number_input(
-            f"Cantidad total ({selected_template['unit_name']})",
+            f"{t('total_quantity')} ({selected_unit})",
             min_value=1.0,
             step=1.0,
         )
         daily_hours = st.number_input(
-            "Horas efectivas por dia para estimar",
+            t("effective_hours"),
             min_value=1.0,
             max_value=12.0,
             value=7.0,
             step=0.5,
         )
-        priority = st.selectbox("Prioridad", PRIORITIES, index=PRIORITIES.index("normal"))
-        has_due_date = st.checkbox("Usar fecha compromiso")
-        due_date_value = st.date_input("Fecha compromiso", value=date.today())
-        notes = st.text_area("Notas")
-        submitted = st.form_submit_button("Autoasignarme", use_container_width=True)
+        priority = st.selectbox(
+            t("priority"),
+            PRIORITIES,
+            index=PRIORITIES.index("normal"),
+            format_func=option_label,
+        )
+        has_due_date = st.checkbox(t("use_due_date"))
+        due_date_value = st.date_input(t("due_date"), value=date.today())
+        notes = st.text_area(t("notes"))
+        submitted = st.form_submit_button(t("self_assign_submit"), use_container_width=True)
 
     expected_minutes = (
         float(selected_template["setup_minutes"])
@@ -1854,13 +2223,20 @@ def render_self_assign() -> None:
         * float(selected_template["difficulty_factor"])
     )
     st.info(
-        f"Estimado: {expected_minutes / 60:.2f} horas "
-        f"({expected_minutes / (daily_hours * 60):.2f} dias efectivos)."
+        (
+            f"Estimado: {expected_minutes / 60:.2f} horas "
+            f"({expected_minutes / (daily_hours * 60):.2f} dias efectivos)."
+        )
+        if current_lang() == "es"
+        else (
+            f"Estimate: {expected_minutes / 60:.2f} hours "
+            f"({expected_minutes / (daily_hours * 60):.2f} effective days)."
+        )
     )
 
     if submitted:
         if not title.strip():
-            st.error("Escribe un titulo.")
+            st.error(t("write_title"))
         else:
             create_assignment(
                 title=title.strip(),
@@ -1876,13 +2252,13 @@ def render_self_assign() -> None:
                 member_ids=[],
                 audit_notes="Autoasignacion desde catalogo.",
             )
-            st.success("Actividad autoasignada.")
+            st.success(t("self_assigned"))
             st.rerun()
 
-    st.subheader("Mis asignaciones abiertas")
+    st.subheader(t("open_assignments"))
     my_assignments = assignment_metrics_df(int(user["id"]))
     if my_assignments.empty:
-        st.info("No tienes asignaciones.")
+        st.info(t("no_my_assignments"))
         return
 
     display = my_assignments[
@@ -1902,156 +2278,192 @@ def render_self_assign() -> None:
         ]
     ].rename(
         columns={
-            "title": "Asignacion",
-            "actividad": "Actividad",
+            "title": t("assignment"),
+            "actividad": t("activity"),
             "total_units": "Total",
-            "units_done": "Hecho",
-            "progress_pct": "Avance %",
-            "expected_hours": "Horas est.",
-            "worked_hours": "Horas reales",
-            "priority": "Prioridad",
-            "status": "Estatus",
-            "due_date": "Fecha compromiso",
+            "units_done": "Done" if current_lang() == "en" else "Hecho",
+            "progress_pct": f"{t('progress')} %",
+            "expected_hours": "Estimated h" if current_lang() == "en" else "Horas est.",
+            "worked_hours": "Reported h" if current_lang() == "en" else "Horas reales",
+            "priority": t("priority"),
+            "status": t("status"),
+            "due_date": t("due_date"),
         }
     )
+    display = localize_option_values(display)
     st.dataframe(priority_styler(display), use_container_width=True, hide_index=True)
 
 
 def render_catalog() -> None:
-    st.title("Catalogo de actividades")
+    st.title(t("catalog"))
     if not require_roles("admin", "jefe"):
-        st.error("No tienes permiso para esta seccion.")
+        st.error(t("no_permission"))
         return
 
     with st.form("template_form"):
-        name = st.text_input("Actividad")
-        unit_name = st.text_input("Unidad de medicion", value="SKU")
-        setup_minutes = st.number_input("Minutos fijos/preparacion", min_value=0.0, step=5.0)
-        minutes_per_unit = st.number_input("Minutos por unidad", min_value=0.1, step=0.5, value=1.0)
+        name = st.text_input(t("activity_es"))
+        name_en = st.text_input(t("activity_en"))
+        unit_name = st.text_input(t("unit_es"), value="SKU")
+        unit_name_en = st.text_input(t("unit_en"), value="SKU")
+        setup_minutes = st.number_input(t("setup_minutes"), min_value=0.0, step=5.0)
+        minutes_per_unit = st.number_input(t("minutes_per_unit"), min_value=0.1, step=0.5, value=1.0)
         difficulty_factor = st.number_input(
-            "Factor de dificultad", min_value=0.1, max_value=5.0, step=0.1, value=1.0
+            t("difficulty_factor"), min_value=0.1, max_value=5.0, step=0.1, value=1.0
         )
-        notes = st.text_area("Notas del estandar")
-        submitted = st.form_submit_button("Guardar actividad", use_container_width=True)
+        notes = st.text_area(t("standard_notes_es"))
+        notes_en = st.text_area(t("standard_notes_en"))
+        submitted = st.form_submit_button(t("save_activity"), use_container_width=True)
 
     if submitted:
         if not name.strip() or not unit_name.strip():
-            st.error("Actividad y unidad son obligatorias.")
+            st.error(t("activity_required"))
         else:
             try:
                 execute(
                     """
                     INSERT INTO activity_templates
-                        (name, unit_name, setup_minutes, minutes_per_unit, difficulty_factor, notes)
-                    VALUES (?, ?, ?, ?, ?, ?)
+                        (name, name_en, unit_name, unit_name_en, setup_minutes, minutes_per_unit, difficulty_factor, notes, notes_en)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         name.strip(),
+                        name_en.strip(),
                         unit_name.strip(),
+                        unit_name_en.strip(),
                         float(setup_minutes),
                         float(minutes_per_unit),
                         float(difficulty_factor),
                         notes.strip(),
+                        notes_en.strip(),
                     ),
                 )
-                st.success("Actividad guardada.")
+                st.success(t("activity_saved"))
                 st.rerun()
             except sqlite3.IntegrityError:
-                st.error("Ya existe una actividad con ese nombre.")
+                st.error(t("activity_exists"))
 
     df = query_df(
         """
         SELECT
             id AS ID,
-            name AS Actividad,
-            unit_name AS Unidad,
+            name AS 'Actividad ES',
+            name_en AS 'Actividad EN',
+            unit_name AS 'Unidad ES',
+            unit_name_en AS 'Unidad EN',
             setup_minutes AS 'Minutos fijos',
             minutes_per_unit AS 'Minutos por unidad',
             difficulty_factor AS Factor,
             active AS Activa,
-            notes AS Notas
+            notes AS 'Notas ES',
+            notes_en AS 'Notas EN'
         FROM activity_templates
         ORDER BY active DESC, name
         """
     )
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    display_df = df.rename(
+        columns={
+            "Actividad ES": "Activity ES" if current_lang() == "en" else "Actividad ES",
+            "Actividad EN": "Activity EN" if current_lang() == "en" else "Actividad EN",
+            "Unidad ES": "Unit ES" if current_lang() == "en" else "Unidad ES",
+            "Unidad EN": "Unit EN" if current_lang() == "en" else "Unidad EN",
+            "Minutos fijos": "Fixed minutes" if current_lang() == "en" else "Minutos fijos",
+            "Minutos por unidad": "Minutes per unit" if current_lang() == "en" else "Minutos por unidad",
+            "Factor": "Factor",
+            "Activa": t("active"),
+            "Notas ES": "Notes ES" if current_lang() == "en" else "Notas ES",
+            "Notas EN": "Notes EN" if current_lang() == "en" else "Notas EN",
+        }
+    )
+    st.dataframe(display_df, use_container_width=True, hide_index=True)
 
-    with st.expander("Editar actividad existente"):
+    with st.expander(t("edit_activity")):
         if not df.empty:
             selected = st.selectbox(
-                "Actividad",
+                t("activity"),
                 options=df["ID"].tolist(),
-                format_func=lambda template_id: df[df["ID"] == template_id]["Actividad"].iloc[0],
+                format_func=lambda template_id: localized_text(
+                    df[df["ID"] == template_id]["Actividad ES"].iloc[0],
+                    df[df["ID"] == template_id]["Actividad EN"].iloc[0],
+                ),
                 key="edit_template_id",
             )
             row = df[df["ID"] == selected].iloc[0]
 
             with st.form("edit_template_form"):
-                edit_name = st.text_input("Nombre", value=str(row["Actividad"]))
-                edit_unit = st.text_input("Unidad", value=str(row["Unidad"]))
+                edit_name = st.text_input(t("activity_es"), value=str(row["Actividad ES"]))
+                edit_name_en = st.text_input(t("activity_en"), value=str(row["Actividad EN"] or ""))
+                edit_unit = st.text_input(t("unit_es"), value=str(row["Unidad ES"]))
+                edit_unit_en = st.text_input(t("unit_en"), value=str(row["Unidad EN"] or ""))
                 edit_setup = st.number_input(
-                    "Minutos fijos/preparacion",
+                    t("setup_minutes"),
                     min_value=0.0,
                     step=5.0,
                     value=float(row["Minutos fijos"]),
                 )
                 edit_minutes = st.number_input(
-                    "Minutos por unidad",
+                    t("minutes_per_unit"),
                     min_value=0.1,
                     step=0.5,
                     value=float(row["Minutos por unidad"]),
                 )
                 edit_factor = st.number_input(
-                    "Factor de dificultad",
+                    t("difficulty_factor"),
                     min_value=0.1,
                     max_value=5.0,
                     step=0.1,
                     value=float(row["Factor"]),
                 )
-                edit_active = st.checkbox("Activa", value=bool(row["Activa"]))
-                edit_notes = st.text_area("Notas", value=str(row["Notas"] or ""))
-                edit_submitted = st.form_submit_button("Guardar cambios", use_container_width=True)
+                edit_active = st.checkbox(t("active"), value=bool(row["Activa"]))
+                edit_notes = st.text_area(t("standard_notes_es"), value=str(row["Notas ES"] or ""))
+                edit_notes_en = st.text_area(t("standard_notes_en"), value=str(row["Notas EN"] or ""))
+                edit_submitted = st.form_submit_button(t("save_changes"), use_container_width=True)
 
             if edit_submitted:
                 if not edit_name.strip() or not edit_unit.strip():
-                    st.error("Nombre y unidad son obligatorios.")
+                    st.error(t("activity_required"))
                 else:
                     try:
                         execute(
                             """
                             UPDATE activity_templates
                             SET name = ?,
+                                name_en = ?,
                                 unit_name = ?,
+                                unit_name_en = ?,
                                 setup_minutes = ?,
                                 minutes_per_unit = ?,
                                 difficulty_factor = ?,
                                 active = ?,
-                                notes = ?
+                                notes = ?,
+                                notes_en = ?
                             WHERE id = ?
                             """,
                             (
                                 edit_name.strip(),
+                                edit_name_en.strip(),
                                 edit_unit.strip(),
+                                edit_unit_en.strip(),
                                 float(edit_setup),
                                 float(edit_minutes),
                                 float(edit_factor),
                                 1 if edit_active else 0,
                                 edit_notes.strip(),
+                                edit_notes_en.strip(),
                                 int(selected),
                             ),
                         )
-                        st.success("Actividad actualizada.")
+                        st.success(t("activity_updated"))
                         st.rerun()
                     except sqlite3.IntegrityError:
-                        st.error("Ya existe otra actividad con ese nombre.")
+                        st.error(t("other_activity_exists"))
 
 
 def render_incidents() -> None:
     user = current_user()
     assert user is not None
 
-    st.title("Incidentes")
-    st.caption("Registra tiempo no productivo como meetings, capacitacion, bloqueos u otros eventos.")
+    st.title(t("incidents"))
+    st.caption(t("incidents_caption"))
 
     target_user_id = int(user["id"])
     users = []
@@ -2063,22 +2475,29 @@ def render_incidents() -> None:
             int(row["id"]): f"{row['full_name']} ({row['username']})" for row in users
         }
         target_user_id = st.selectbox(
-            "Registrar para",
+            t("register_for"),
             options=list(user_options),
             format_func=user_options.get,
         )
 
     with st.form("incident_form", clear_on_submit=True):
-        incident_date = st.date_input("Fecha", value=date.today())
-        incident_type = st.selectbox("Tipo", INCIDENT_TYPES)
-        title = st.text_input("Titulo", placeholder="Ej. Junta semanal, capacitacion BPM, reunion con compras")
-        minutes = st.number_input("Minutos", min_value=0.0, step=15.0, value=30.0)
-        notes = st.text_area("Notas")
-        submitted = st.form_submit_button("Guardar incidente", use_container_width=True)
+        incident_date = st.date_input(t("date"), value=date.today())
+        incident_type = st.selectbox(t("type"), INCIDENT_TYPES, format_func=option_label)
+        title = st.text_input(
+            t("title"),
+            placeholder=(
+                "Ej. Junta semanal, capacitacion BPM, reunion con compras"
+                if current_lang() == "es"
+                else "Ex. Weekly meeting, GMP training, purchasing meeting"
+            ),
+        )
+        minutes = st.number_input(t("minutes"), min_value=0.0, step=15.0, value=30.0)
+        notes = st.text_area(t("notes"))
+        submitted = st.form_submit_button(t("save_incident"), use_container_width=True)
 
     if submitted:
         if minutes <= 0:
-            st.error("Registra minutos mayores a cero.")
+            st.error(t("minutes_required"))
         else:
             final_title = title.strip() or incident_type
             incident_id = execute_returning_id(
@@ -2112,10 +2531,10 @@ def render_incidents() -> None:
                 notes="Incidente registrado.",
                 actor_user_id=int(user["id"]),
             )
-            st.success("Incidente guardado.")
+            st.success(t("incident_saved"))
             st.rerun()
 
-    st.subheader("Ultimos incidentes")
+    st.subheader(t("last_incidents"))
     if user["role"] in ("admin", "jefe"):
         df = query_df(
             """
@@ -2152,46 +2571,46 @@ def render_incidents() -> None:
             """,
             (int(user["id"]),),
         )
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    st.dataframe(localize_option_values(df), use_container_width=True, hide_index=True)
 
 
 def render_reports() -> None:
     user = current_user()
     assert user is not None
 
-    st.title("Reportes")
-    st.caption("Cortes semanales y mensuales con avances, horas productivas e incidentes.")
+    st.title(t("reports"))
+    st.caption(t("reports_caption"))
 
     col1, col2 = st.columns([1, 2])
-    period_type = col1.selectbox("Periodo", ["Semana", "Mes"])
-    anchor = col2.date_input("Fecha dentro del periodo", value=date.today())
+    period_type = col1.selectbox(t("period"), ["Semana", "Mes"], format_func=option_label)
+    anchor = col2.date_input(t("period_date"), value=date.today())
     start, end, label = period_bounds(period_type, anchor)
 
     user_filter = int(user["id"]) if user["role"] == "usuario" else None
-    selected_label = "Todos"
+    selected_label = t("all")
     if user["role"] in ("admin", "jefe"):
         users = fetch_all(
             "SELECT id, full_name, username FROM users WHERE is_active = 1 ORDER BY full_name"
         )
-        options = {0: "Todos"}
+        options = {0: t("all")}
         options.update(
             {int(row["id"]): f"{row['full_name']} ({row['username']})" for row in users}
         )
         selected_user = st.selectbox(
-            "Responsable",
+            t("responsible"),
             options=list(options),
             format_func=options.get,
         )
         selected_label = options[selected_user]
         user_filter = None if selected_user == 0 else int(selected_user)
 
-    st.info(f"{label} | Responsable: {selected_label}")
+    st.info(f"{label} | {t('responsible')}: {selected_label}")
 
     if period_type == "Semana":
-        st.subheader("Linea de tiempo semanal")
+        st.subheader(t("weekly_timeline"))
         render_weekly_timeline(start, end, user_filter)
     else:
-        st.subheader("Proyeccion mensual")
+        st.subheader(t("monthly_projection"))
         render_monthly_projection(anchor, user_filter)
 
     progress_df = period_progress_df(start, end, user_filter)
@@ -2213,24 +2632,35 @@ def render_reports() -> None:
     )
 
     metric1, metric2, metric3, metric4, metric5 = st.columns(5)
-    metric1.metric("Unidades", f"{total_units:g}")
-    metric2.metric("Horas productivas", f"{productive_hours:.2f}")
-    metric3.metric("Horas incidentes", f"{incident_hours:.2f}")
+    metric1.metric("Units" if current_lang() == "en" else "Unidades", f"{total_units:g}")
+    metric2.metric(t("productive_hours"), f"{productive_hours:.2f}")
+    metric3.metric(t("incident_hours"), f"{incident_hours:.2f}")
     metric4.metric("Meetings", f"{meeting_hours:.2f} h")
-    metric5.metric("Capacitacion", f"{training_hours:.2f} h")
+    metric5.metric(t("training"), f"{training_hours:.2f} h")
 
     if not summary_df.empty:
-        st.subheader("Resumen por responsable")
+        st.subheader(t("summary_by_owner"))
+        summary_display = summary_df.rename(
+            columns={
+                "Responsable": t("responsible"),
+                "Unidades": "Units" if current_lang() == "en" else "Unidades",
+                "Horas productivas": t("productive_hours"),
+                "Horas incidentes": t("incident_hours"),
+                "Horas meetings": "Meeting hours" if current_lang() == "en" else "Horas meetings",
+                "Horas capacitacion": "Training hours" if current_lang() == "en" else "Horas capacitacion",
+                "Horas reportadas": "Reported hours" if current_lang() == "en" else "Horas reportadas",
+            }
+        )
         st.dataframe(
-            summary_df,
+            summary_display,
             use_container_width=True,
             hide_index=True,
             column_config={
-                "Horas productivas": st.column_config.NumberColumn(format="%.2f"),
-                "Horas incidentes": st.column_config.NumberColumn(format="%.2f"),
-                "Horas meetings": st.column_config.NumberColumn(format="%.2f"),
-                "Horas capacitacion": st.column_config.NumberColumn(format="%.2f"),
-                "Horas reportadas": st.column_config.NumberColumn(format="%.2f"),
+                t("productive_hours"): st.column_config.NumberColumn(format="%.2f"),
+                t("incident_hours"): st.column_config.NumberColumn(format="%.2f"),
+                "Meeting hours" if current_lang() == "en" else "Horas meetings": st.column_config.NumberColumn(format="%.2f"),
+                "Training hours" if current_lang() == "en" else "Horas capacitacion": st.column_config.NumberColumn(format="%.2f"),
+                "Reported hours" if current_lang() == "en" else "Horas reportadas": st.column_config.NumberColumn(format="%.2f"),
             },
         )
 
@@ -2240,21 +2670,31 @@ def render_reports() -> None:
             var_name="Tipo",
             value_name="Horas",
         )
+        if current_lang() == "en":
+            chart_df["Tipo"] = chart_df["Tipo"].replace(
+                {
+                    "Horas productivas": "Productive hours",
+                    "Horas incidentes": "Incident hours",
+                }
+            )
         fig = px.bar(
             chart_df,
             x="Responsable",
             y="Horas",
             color="Tipo",
             barmode="group",
-            labels={"Horas": "Horas", "Responsable": ""},
+            labels={
+                "Horas": "Hours" if current_lang() == "en" else "Horas",
+                "Responsable": "",
+            },
         )
         fig.update_layout(margin=dict(l=0, r=0, t=10, b=0))
         st.plotly_chart(fig, use_container_width=True)
     else:
-        st.warning("No hay avances ni incidentes en este periodo.")
+        st.warning("No hay avances ni incidentes en este periodo." if current_lang() == "es" else "There is no progress or incidents in this period.")
 
     if not incidents_df.empty:
-        st.subheader("Incidentes por tipo")
+        st.subheader(t("incidents_by_type"))
         incident_chart = (
             incidents_df.groupby("Tipo", as_index=False)["Minutos"].sum()
         )
@@ -2269,11 +2709,11 @@ def render_reports() -> None:
         fig.update_layout(showlegend=False, margin=dict(l=0, r=0, t=10, b=0))
         st.plotly_chart(fig, use_container_width=True)
 
-    tab1, tab2 = st.tabs(["Avances", "Incidentes"])
+    tab1, tab2 = st.tabs([t("progress"), t("incidents")])
     with tab1:
-        st.dataframe(priority_styler(progress_df), use_container_width=True, hide_index=True)
+        st.dataframe(priority_styler(localize_option_values(progress_df)), use_container_width=True, hide_index=True)
     with tab2:
-        st.dataframe(incidents_df, use_container_width=True, hide_index=True)
+        st.dataframe(localize_option_values(incidents_df), use_container_width=True, hide_index=True)
 
     buffer = BytesIO()
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
@@ -2283,7 +2723,7 @@ def render_reports() -> None:
 
     safe_label = label.lower().replace(" ", "_").replace(":", "").replace("/", "-")
     st.download_button(
-        "Descargar reporte Excel",
+        t("download_report"),
         buffer.getvalue(),
         file_name=f"reporte_{safe_label}.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -2294,15 +2734,15 @@ def render_audit() -> None:
     user = current_user()
     assert user is not None
 
-    st.title("Auditoria")
+    st.title(t("menu.audit"))
     if not require_roles("admin", "jefe"):
-        st.error("No tienes permiso para esta seccion.")
+        st.error(t("no_permission"))
         return
 
     start, end, label = period_bounds("Semana", date.today())
     col1, col2 = st.columns(2)
-    start_date = col1.date_input("Desde", value=start)
-    end_date = col2.date_input("Hasta", value=end)
+    start_date = col1.date_input("Desde" if current_lang() == "es" else "From", value=start)
+    end_date = col2.date_input("Hasta" if current_lang() == "es" else "To", value=end)
 
     audit_df = query_df(
         """
@@ -2323,7 +2763,7 @@ def render_audit() -> None:
         """,
         (start_date.isoformat(), end_date.isoformat()),
     )
-    st.subheader("Bitacora de cambios")
+    st.subheader("Bitacora de cambios" if current_lang() == "es" else "Change log")
     st.dataframe(audit_df, use_container_width=True, hide_index=True)
 
     status_df = query_df(
@@ -2344,7 +2784,7 @@ def render_audit() -> None:
         """,
         (start_date.isoformat(), end_date.isoformat()),
     )
-    st.subheader("Historial de estatus")
+    st.subheader("Historial de estatus" if current_lang() == "es" else "Status history")
     st.dataframe(status_df, use_container_width=True, hide_index=True)
 
     buffer = BytesIO()
@@ -2353,7 +2793,7 @@ def render_audit() -> None:
         status_df.to_excel(writer, index=False, sheet_name="estatus")
 
     st.download_button(
-        "Descargar auditoria Excel",
+        "Descargar auditoria Excel" if current_lang() == "es" else "Download audit Excel",
         buffer.getvalue(),
         file_name=f"auditoria_{start_date.isoformat()}_{end_date.isoformat()}.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -2361,25 +2801,29 @@ def render_audit() -> None:
 
 
 def render_users() -> None:
-    st.title("Usuarios")
+    st.title(t("menu.users"))
     if not require_roles("admin"):
-        st.error("Solo admin puede administrar usuarios.")
+        st.error(t("admin_only"))
         return
 
     with st.form("user_form"):
-        username = st.text_input("Usuario")
-        full_name = st.text_input("Nombre completo")
-        role = st.selectbox("Rol", ROLES)
+        username = st.text_input(t("user"))
+        full_name = st.text_input("Nombre completo" if current_lang() == "es" else "Full name")
+        role = st.selectbox("Rol" if current_lang() == "es" else "Role", ROLES)
         management_only = st.checkbox(
-            "Solo visible para jefes/admin",
-            help="Usalo para directivos o jefes cuyas actividades no deben aparecer ante usuarios operativos.",
+            "Solo visible para jefes/admin" if current_lang() == "es" else "Only visible to managers/admin",
+            help=(
+                "Usalo para directivos o jefes cuyas actividades no deben aparecer ante usuarios operativos."
+                if current_lang() == "es"
+                else "Use this for managers whose activities should not appear to operational users."
+            ),
         )
-        password = st.text_input("Contrasena temporal", type="password")
-        submitted = st.form_submit_button("Crear usuario", use_container_width=True)
+        password = st.text_input("Contrasena temporal" if current_lang() == "es" else "Temporary password", type="password")
+        submitted = st.form_submit_button("Crear usuario" if current_lang() == "es" else "Create user", use_container_width=True)
 
     if submitted:
         if not username.strip() or not full_name.strip() or not password:
-            st.error("Completa usuario, nombre y contrasena.")
+            st.error("Completa usuario, nombre y contrasena." if current_lang() == "es" else "Complete user, name, and password.")
         else:
             try:
                 new_user_id = execute_returning_id(
@@ -2410,10 +2854,10 @@ def render_users() -> None:
                     notes="Usuario creado.",
                     actor_user_id=int(current_user()["id"]),
                 )
-                st.success("Usuario creado.")
+                st.success("Usuario creado." if current_lang() == "es" else "User created.")
                 st.rerun()
             except sqlite3.IntegrityError:
-                st.error("Ese usuario ya existe.")
+                st.error("Ese usuario ya existe." if current_lang() == "es" else "That user already exists.")
 
     df = query_df(
         """
@@ -2429,22 +2873,22 @@ def render_users() -> None:
         ORDER BY is_active DESC, full_name
         """
     )
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    st.dataframe(localize_option_values(df), use_container_width=True, hide_index=True)
 
-    with st.expander("Cambiar contrasena o activar usuario"):
+    with st.expander("Cambiar contrasena o activar usuario" if current_lang() == "es" else "Change password or activate user"):
         if not df.empty:
             selected = st.selectbox(
-                "Usuario",
+                t("user"),
                 options=df["ID"].tolist(),
                 format_func=lambda user_id: df[df["ID"] == user_id]["Usuario"].iloc[0],
             )
-            new_password = st.text_input("Nueva contrasena", type="password")
-            active = st.toggle("Activo", value=bool(df[df["ID"] == selected]["Activo"].iloc[0]))
+            new_password = st.text_input("Nueva contrasena" if current_lang() == "es" else "New password", type="password")
+            active = st.toggle(t("active"), value=bool(df[df["ID"] == selected]["Activo"].iloc[0]))
             selected_management_only = st.checkbox(
-                "Solo visible para jefes/admin",
+                "Solo visible para jefes/admin" if current_lang() == "es" else "Only visible to managers/admin",
                 value=bool(df[df["ID"] == selected]["Solo jefes"].iloc[0]),
             )
-            if st.button("Guardar cambios de usuario"):
+            if st.button("Guardar cambios de usuario" if current_lang() == "es" else "Save user changes"):
                 before_user = row_to_dict(
                     fetch_one(
                         """
@@ -2487,30 +2931,37 @@ def render_users() -> None:
                     notes="Usuario actualizado.",
                     actor_user_id=int(current_user()["id"]),
                 )
-                st.success("Usuario actualizado.")
+                st.success("Usuario actualizado." if current_lang() == "es" else "User updated.")
                 st.rerun()
 
-    with st.expander("Caracteristicas del usuario"):
+    with st.expander("Caracteristicas del usuario" if current_lang() == "es" else "User characteristics"):
         if not df.empty:
             selected_characteristic_user = st.selectbox(
-                "Usuario",
+                t("user"),
                 options=df["ID"].tolist(),
                 format_func=lambda user_id: df[df["ID"] == user_id]["Usuario"].iloc[0],
                 key="characteristic_user_id",
             )
 
             with st.form("user_characteristic_form", clear_on_submit=True):
-                characteristic_type = st.selectbox("Tipo", USER_CHARACTERISTIC_TYPES)
+                characteristic_type = st.selectbox(t("type"), USER_CHARACTERISTIC_TYPES)
                 value = st.text_input(
-                    "Valor",
-                    placeholder="Ej. TAKIS, MONSTER, revision de ingredientes, BPM",
+                    "Valor" if current_lang() == "es" else "Value",
+                    placeholder=(
+                        "Ej. TAKIS, MONSTER, revision de ingredientes, BPM"
+                        if current_lang() == "es"
+                        else "Ex. TAKIS, MONSTER, ingredient review, GMP"
+                    ),
                 )
-                notes = st.text_area("Notas")
-                submitted = st.form_submit_button("Agregar caracteristica", use_container_width=True)
+                notes = st.text_area(t("notes"))
+                submitted = st.form_submit_button(
+                    "Agregar caracteristica" if current_lang() == "es" else "Add characteristic",
+                    use_container_width=True,
+                )
 
             if submitted:
                 if not value.strip():
-                    st.error("Escribe el valor de la caracteristica.")
+                    st.error("Escribe el valor de la caracteristica." if current_lang() == "es" else "Enter the characteristic value.")
                 else:
                     characteristic_id = execute_returning_id(
                         """
@@ -2540,7 +2991,7 @@ def render_users() -> None:
                         notes="Caracteristica de usuario agregada.",
                         actor_user_id=int(current_user()["id"]),
                     )
-                    st.success("Caracteristica agregada.")
+                    st.success("Caracteristica agregada." if current_lang() == "es" else "Characteristic added.")
                     st.rerun()
 
         characteristics = query_df(
@@ -2559,7 +3010,7 @@ def render_users() -> None:
             ORDER BY u.full_name, c.characteristic_type, c.value
             """
         )
-        st.dataframe(characteristics, use_container_width=True, hide_index=True)
+        st.dataframe(localize_option_values(characteristics), use_container_width=True, hide_index=True)
 
 
 def main() -> None:
@@ -2674,23 +3125,23 @@ def main() -> None:
         return
 
     page = render_sidebar()
-    if page == "Dashboard":
+    if page == "dashboard":
         render_dashboard()
-    elif page == "Mis avances":
+    elif page == "progress":
         render_progress()
-    elif page == "Autoasignar":
+    elif page == "self_assign":
         render_self_assign()
-    elif page == "Incidentes":
+    elif page == "incidents":
         render_incidents()
-    elif page == "Reportes":
+    elif page == "reports":
         render_reports()
-    elif page == "Asignaciones":
+    elif page == "assignments":
         render_assignments()
-    elif page == "Catalogo":
+    elif page == "catalog":
         render_catalog()
-    elif page == "Auditoria":
+    elif page == "audit":
         render_audit()
-    elif page == "Usuarios":
+    elif page == "users":
         render_users()
 
 

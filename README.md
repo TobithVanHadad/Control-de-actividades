@@ -119,6 +119,15 @@ Las prioridades se muestran con color tipo semaforo:
 - `normal`: verde.
 - `baja`: gris.
 
+## Idiomas
+
+La app permite seleccionar idioma en el login y dentro del menu lateral.
+
+- La interfaz principal puede mostrarse en espanol o ingles.
+- El catalogo guarda actividades, unidades y notas del estandar en espanol e ingles.
+- Si falta la traduccion en ingles de una actividad, la app muestra el texto en espanol como respaldo.
+- Las traducciones son capturadas manualmente para evitar costos y evitar enviar informacion a servicios externos.
+
 ## Publicacion en linea
 
 GitHub ayuda para guardar el codigo y conectar despliegues, pero GitHub Pages no es buena opcion para esta app porque Pages publica sitios estaticos de HTML, CSS y JavaScript. Esta app usa Python, Streamlit y una base de datos, asi que necesita un hosting que ejecute Python.

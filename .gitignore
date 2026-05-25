@@ -2,6 +2,7 @@ __pycache__/
 .venv/
 .vendor/
 .streamlit/secrets.toml
+tools/
 analysis/
 data/*.db
 data/*.db-shm

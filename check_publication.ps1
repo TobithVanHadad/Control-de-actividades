@@ -1,8 +1,8 @@
-$ErrorActionPreference = "SilentlyContinue"
-
 param(
     [string]$Url = ""
 )
+
+$ErrorActionPreference = "SilentlyContinue"
 
 $port = 8501
 $localUrl = "http://127.0.0.1:$port"

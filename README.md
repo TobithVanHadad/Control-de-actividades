@@ -22,6 +22,58 @@ Ejecutar la app:
 doble clic en iniciar_sistema.bat
 ```
 
+Para publicarla por Cloudflare Tunnel, es mejor dejarla corriendo en segundo plano:
+
+```text
+doble clic en iniciar_publicacion.bat
+```
+
+Ese modo evita que la app se apague si una ventana de consola recibe `Ctrl+C`.
+
+Para que el sistema se mantenga activo sin dar clic manualmente, usa el vigilante de inicio de Windows:
+
+```text
+doble clic en instalar_vigilante_inicio.bat
+```
+
+Esto instala un acceso directo en el inicio de Windows. Cuando tu sesion se abra, se prende un vigilante oculto que revisa cada 5 minutos si la app esta viva. Si se apago, la vuelve a iniciar.
+
+Nota: para funcionar 24/7, la computadora debe permanecer encendida y con la sesion de Windows iniciada.
+
+Si quieres el modo mas parecido a "servidor" despues de reiniciar la computadora, usa la tarea programada:
+
+```text
+clic derecho en instalar_autoarranque.bat > Ejecutar como administrador
+```
+
+Esto crea una tarea de Windows que intenta iniciar y vigilar la app automaticamente. Windows puede pedir permisos una sola vez.
+
+Para quitarlo:
+
+```text
+doble clic en quitar_vigilante_inicio.bat
+```
+
+Para quitar el autoarranque por tarea programada:
+
+```text
+clic derecho en quitar_autoarranque.bat > Ejecutar como administrador
+```
+
+Para evitar que la computadora se suspenda cuando esta conectada a corriente:
+
+```text
+doble clic en evitar_suspension.bat
+```
+
+En Cloudflare Tunnel, el servicio debe apuntar a:
+
+```text
+HTTP -> localhost:8501
+```
+
+No uses la IP local en Cloudflare. La IP puede cambiar; `localhost:8501` no cambia porque Cloudflare Tunnel corre en esta misma computadora.
+
 Para detenerla:
 
 ```text

@@ -184,6 +184,20 @@ La app permite seleccionar idioma en el login y dentro del menu lateral.
 
 GitHub ayuda para guardar el codigo y conectar despliegues, pero GitHub Pages no es buena opcion para esta app porque Pages publica sitios estaticos de HTML, CSS y JavaScript. Esta app usa Python, Streamlit y una base de datos, asi que necesita un hosting que ejecute Python.
 
+La app ya puede trabajar en dos modos:
+
+- Sin `DATABASE_URL`: usa SQLite local en `data/actividades.db`.
+- Con `DATABASE_URL`: usa Postgres/Supabase para que la base viva en internet.
+
+Los archivos para nube estan en:
+
+```text
+cloud/README_NUBE.md
+cloud/supabase_schema.sql
+cloud/migrate_sqlite_to_postgres.py
+render.yaml
+```
+
 Ruta gratis recomendada para demo o visualizacion:
 
 1. Subir este proyecto a un repositorio de GitHub.

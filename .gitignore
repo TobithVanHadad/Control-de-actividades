@@ -2,6 +2,7 @@ __pycache__/
 .venv/
 .vendor/
 .streamlit/secrets.toml
+.env
 tools/
 analysis/
 data/*.db

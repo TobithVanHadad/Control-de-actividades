@@ -193,6 +193,7 @@ Los archivos para nube estan en:
 
 ```text
 cloud/README_NUBE.md
+cloud/README_RAILWAY.md
 cloud/supabase_schema.sql
 cloud/migrate_sqlite_to_postgres.py
 render.yaml

@@ -50,9 +50,14 @@ TABLES = {
         "total_units",
         "daily_capacity_minutes",
         "priority",
+        "priority_level",
         "is_group",
         "status",
+        "start_date",
         "due_date",
+        "department",
+        "project",
+        "tags",
         "notes",
         "created_at",
         "completed_at",
@@ -70,6 +75,7 @@ TABLES = {
         "entry_date",
         "units_done",
         "minutes_worked",
+        "progress_percent",
         "blocker",
         "comment",
         "created_at",
@@ -113,6 +119,22 @@ TABLES = {
         "notes",
         "created_at",
     ],
+    "assignment_comments": [
+        "id",
+        "assignment_id",
+        "user_id",
+        "comment",
+        "created_at",
+    ],
+    "assignment_evidence": [
+        "id",
+        "assignment_id",
+        "user_id",
+        "title",
+        "url",
+        "notes",
+        "created_at",
+    ],
 }
 
 DEFAULT_VALUES = {
@@ -121,7 +143,16 @@ DEFAULT_VALUES = {
     "unit_name_en": "",
     "notes_en": "",
     "is_group": 0,
+    "priority_level": 3,
+    "start_date": None,
+    "department": "",
+    "project": "",
+    "tags": "",
+    "progress_percent": 0,
     "member_role": "miembro",
+    "title": "",
+    "url": "",
+    "comment": "",
 }
 
 ID_TABLES = [
@@ -133,6 +164,8 @@ ID_TABLES = [
     "user_characteristics",
     "audit_log",
     "assignment_status_history",
+    "assignment_comments",
+    "assignment_evidence",
 ]
 
 

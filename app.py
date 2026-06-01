@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import html
 import json
 import os
 import re
@@ -2570,34 +2571,39 @@ def render_kanban() -> None:
             st.markdown(f"### {kanban_column_label(column_key)}  {len(column_df)}")
             for item in column_df.itertuples():
                 meta = priority_meta(item.priority_level, item.priority)
+                progress_pct = max(0.0, min(float(item.progress_pct or 0.0), 100.0))
+                title = html.escape(str(item.title or ""))
+                responsable = html.escape(str(item.responsable or ""))
+                priority = html.escape(priority_badge(item.priority_level, item.priority))
+                status = html.escape(option_label(item.status))
+                due_date = html.escape(str(item.due_date or text_es_en("Sin fecha", "No date")))
+                progress_label = html.escape(text_es_en("avance", "progress"))
                 late_text = (
                     f"<div class='late-note'>{text_es_en('Atrasada por', 'Late by')} {int(item.days_late)} {text_es_en('dias', 'days')}</div>"
                     if bool(item.is_late)
                     else ""
                 )
                 tags_html = "".join(
-                    f"<span class='tag'>{tag.strip()}</span>"
+                    f"<span class='tag'>{html.escape(tag.strip())}</span>"
                     for tag in str(item.tags or "").split(",")
                     if tag.strip()
                 )
-                st.markdown(
-                    f"""
-                    <div class="kanban-card" style="border-left-color:{meta['color']}">
-                        <div class="kanban-title">{item.title}</div>
-                        <div class="kanban-meta">{item.responsable}</div>
-                        <div class="kanban-badges">
-                            <span style="background:{meta['color']}; color:{meta['text']}">{priority_badge(item.priority_level, item.priority)}</span>
-                            <span>{option_label(item.status)}</span>
-                            <span>{item.due_date or text_es_en('Sin fecha', 'No date')}</span>
-                        </div>
-                        {late_text}
-                        <div class="progress-track"><div style="width:{float(item.progress_pct):.1f}%"></div></div>
-                        <div class="kanban-meta">{float(item.progress_pct):.1f}% {text_es_en('avance', 'progress')}</div>
-                        <div>{tags_html}</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
+                card_html = (
+                    f'<div class="kanban-card" style="border-left-color:{meta["color"]}">'
+                    f'<div class="kanban-title">{title}</div>'
+                    f'<div class="kanban-meta">{responsable}</div>'
+                    f'<div class="kanban-badges">'
+                    f'<span style="background:{meta["color"]}; color:{meta["text"]}">{priority}</span>'
+                    f"<span>{status}</span>"
+                    f"<span>{due_date}</span>"
+                    f"</div>"
+                    f"{late_text}"
+                    f'<div class="progress-track"><div style="width:{progress_pct:.1f}%"></div></div>'
+                    f'<div class="kanban-meta">{progress_pct:.1f}% {progress_label}</div>'
+                    f"<div>{tags_html}</div>"
+                    f"</div>"
                 )
+                st.markdown(card_html, unsafe_allow_html=True)
                 action_cols = st.columns(2)
                 if action_cols[0].button(
                     "Acciones" if current_lang() == "es" else "Actions",
@@ -2812,13 +2818,27 @@ def render_gantt() -> None:
         color_discrete_map=color_map,
         hover_data=["Duracion", "Avance", "Estado", "Responsable"],
     )
-    today_dt = datetime.combine(date.today(), datetime.min.time())
-    fig.add_vline(
-        x=today_dt,
-        line_width=2,
-        line_color="#0b7cff",
-        annotation_text="HOY",
-        annotation_position="top",
+    today_axis = datetime.combine(date.today(), datetime.min.time()).isoformat()
+    fig.add_shape(
+        type="line",
+        x0=today_axis,
+        x1=today_axis,
+        y0=0,
+        y1=1,
+        xref="x",
+        yref="paper",
+        line=dict(width=2, color="#0b7cff"),
+    )
+    fig.add_annotation(
+        x=today_axis,
+        y=1.02,
+        xref="x",
+        yref="paper",
+        text=text_es_en("HOY", "TODAY"),
+        showarrow=False,
+        font=dict(color="#0b7cff", size=12),
+        xanchor="center",
+        yanchor="bottom",
     )
     fig.update_yaxes(autorange="reversed")
     fig.update_layout(
@@ -3751,32 +3771,32 @@ def render_catalog() -> None:
         """
         SELECT
             id AS ID,
-            name AS 'Actividad ES',
-            name_en AS 'Actividad EN',
-            unit_name AS 'Unidad ES',
-            unit_name_en AS 'Unidad EN',
-            setup_minutes AS 'Minutos fijos',
-            minutes_per_unit AS 'Minutos por unidad',
-            difficulty_factor AS Factor,
-            active AS Activa,
-            notes AS 'Notas ES',
-            notes_en AS 'Notas EN'
+            name AS actividad_es,
+            name_en AS actividad_en,
+            unit_name AS unidad_es,
+            unit_name_en AS unidad_en,
+            setup_minutes AS minutos_fijos,
+            minutes_per_unit AS minutos_por_unidad,
+            difficulty_factor AS factor,
+            active AS activa,
+            notes AS notas_es,
+            notes_en AS notas_en
         FROM activity_templates
         ORDER BY active DESC, name
         """
     )
     display_df = df.rename(
         columns={
-            "Actividad ES": "Activity ES" if current_lang() == "en" else "Actividad ES",
-            "Actividad EN": "Activity EN" if current_lang() == "en" else "Actividad EN",
-            "Unidad ES": "Unit ES" if current_lang() == "en" else "Unidad ES",
-            "Unidad EN": "Unit EN" if current_lang() == "en" else "Unidad EN",
-            "Minutos fijos": "Fixed minutes" if current_lang() == "en" else "Minutos fijos",
-            "Minutos por unidad": "Minutes per unit" if current_lang() == "en" else "Minutos por unidad",
-            "Factor": "Factor",
-            "Activa": t("active"),
-            "Notas ES": "Notes ES" if current_lang() == "en" else "Notas ES",
-            "Notas EN": "Notes EN" if current_lang() == "en" else "Notas EN",
+            "actividad_es": "Activity ES" if current_lang() == "en" else "Actividad ES",
+            "actividad_en": "Activity EN" if current_lang() == "en" else "Actividad EN",
+            "unidad_es": "Unit ES" if current_lang() == "en" else "Unidad ES",
+            "unidad_en": "Unit EN" if current_lang() == "en" else "Unidad EN",
+            "minutos_fijos": "Fixed minutes" if current_lang() == "en" else "Minutos fijos",
+            "minutos_por_unidad": "Minutes per unit" if current_lang() == "en" else "Minutos por unidad",
+            "factor": "Factor",
+            "activa": t("active"),
+            "notas_es": "Notes ES" if current_lang() == "en" else "Notas ES",
+            "notas_en": "Notes EN" if current_lang() == "en" else "Notas EN",
         }
     )
     st.dataframe(display_df, use_container_width=True, hide_index=True)
@@ -3787,40 +3807,40 @@ def render_catalog() -> None:
                 t("activity"),
                 options=df["ID"].tolist(),
                 format_func=lambda template_id: localized_text(
-                    df[df["ID"] == template_id]["Actividad ES"].iloc[0],
-                    df[df["ID"] == template_id]["Actividad EN"].iloc[0],
+                    df[df["ID"] == template_id]["actividad_es"].iloc[0],
+                    df[df["ID"] == template_id]["actividad_en"].iloc[0],
                 ),
                 key="edit_template_id",
             )
             row = df[df["ID"] == selected].iloc[0]
 
             with st.form("edit_template_form"):
-                edit_name = st.text_input(t("activity_es"), value=str(row["Actividad ES"]))
-                edit_name_en = st.text_input(t("activity_en"), value=str(row["Actividad EN"] or ""))
-                edit_unit = st.text_input(t("unit_es"), value=str(row["Unidad ES"]))
-                edit_unit_en = st.text_input(t("unit_en"), value=str(row["Unidad EN"] or ""))
+                edit_name = st.text_input(t("activity_es"), value=str(row["actividad_es"]))
+                edit_name_en = st.text_input(t("activity_en"), value=str(row["actividad_en"] or ""))
+                edit_unit = st.text_input(t("unit_es"), value=str(row["unidad_es"]))
+                edit_unit_en = st.text_input(t("unit_en"), value=str(row["unidad_en"] or ""))
                 edit_setup = st.number_input(
                     t("setup_minutes"),
                     min_value=0.0,
                     step=5.0,
-                    value=float(row["Minutos fijos"]),
+                    value=float(row["minutos_fijos"]),
                 )
                 edit_minutes = st.number_input(
                     t("minutes_per_unit"),
                     min_value=0.1,
                     step=0.5,
-                    value=float(row["Minutos por unidad"]),
+                    value=float(row["minutos_por_unidad"]),
                 )
                 edit_factor = st.number_input(
                     t("difficulty_factor"),
                     min_value=0.1,
                     max_value=5.0,
                     step=0.1,
-                    value=float(row["Factor"]),
+                    value=float(row["factor"]),
                 )
-                edit_active = st.checkbox(t("active"), value=bool(row["Activa"]))
-                edit_notes = st.text_area(t("standard_notes_es"), value=str(row["Notas ES"] or ""))
-                edit_notes_en = st.text_area(t("standard_notes_en"), value=str(row["Notas EN"] or ""))
+                edit_active = st.checkbox(t("active"), value=bool(row["activa"]))
+                edit_notes = st.text_area(t("standard_notes_es"), value=str(row["notas_es"] or ""))
+                edit_notes_en = st.text_area(t("standard_notes_en"), value=str(row["notas_en"] or ""))
                 edit_submitted = st.form_submit_button(t("save_changes"), use_container_width=True)
 
             if edit_submitted:
@@ -4271,14 +4291,19 @@ def render_users() -> None:
             username AS Usuario,
             full_name AS Nombre,
             role AS Rol,
-            management_only AS 'Solo jefes',
+            management_only AS Solo_jefes,
             is_active AS Activo,
             created_at AS Creado
         FROM users
         ORDER BY is_active DESC, full_name
         """
     )
-    st.dataframe(localize_option_values(df), use_container_width=True, hide_index=True)
+    display_df = localize_option_values(df).rename(
+        columns={
+            "Solo_jefes": "Managers only" if current_lang() == "en" else "Solo jefes",
+        }
+    )
+    st.dataframe(display_df, use_container_width=True, hide_index=True)
 
     with st.expander("Cambiar contrasena o activar usuario" if current_lang() == "es" else "Change password or activate user"):
         if not df.empty:
@@ -4291,7 +4316,7 @@ def render_users() -> None:
             active = st.toggle(t("active"), value=bool(df[df["ID"] == selected]["Activo"].iloc[0]))
             selected_management_only = st.checkbox(
                 "Solo visible para jefes/admin" if current_lang() == "es" else "Only visible to managers/admin",
-                value=bool(df[df["ID"] == selected]["Solo jefes"].iloc[0]),
+                value=bool(df[df["ID"] == selected]["Solo_jefes"].iloc[0]),
             )
             if st.button("Guardar cambios de usuario" if current_lang() == "es" else "Save user changes"):
                 before_user = row_to_dict(

@@ -8,6 +8,8 @@ analysis/
 data/*.db
 data/*.db-shm
 data/*.db-wal
+data/*.pid
+data/logs/
 firewall-test/
 scripts/
 *.pyc

@@ -100,16 +100,20 @@ LEGACY_PRIORITY_TO_LEVEL = {
     "low": 4,
 }
 KANBAN_COLUMNS = (
-    ("pendiente", "Pendiente", ("activa",)),
-    ("en_progreso", "En Progreso", ("en proceso", "bloqueada", "retrabajo", "atrasada")),
-    ("en_revision", "En Revision", ("enviada a revision", "aprobada")),
-    ("terminada", "Terminada", ("terminada",)),
+    ("pendiente", {"es": "Pendiente", "en": "Pending"}, ("activa",)),
+    (
+        "en_progreso",
+        {"es": "En Progreso", "en": "In Progress"},
+        ("en proceso", "bloqueada", "retrabajo", "atrasada"),
+    ),
+    ("en_revision", {"es": "En Revision", "en": "In Review"}, ("enviada a revision", "aprobada")),
+    ("terminada", {"es": "Terminada", "en": "Done"}, ("terminada",)),
 )
 KANBAN_STATUS_TARGETS = {
-    "Pendiente": "activa",
-    "En Progreso": "en proceso",
-    "En Revision": "enviada a revision",
-    "Terminada": "terminada",
+    "pendiente": "activa",
+    "en_progreso": "en proceso",
+    "en_revision": "enviada a revision",
+    "terminada": "terminada",
 }
 INCIDENT_TYPES = ("meeting", "capacitacion", "bloqueo operativo", "otro")
 PRIORITY_COLOR_MAP = {
@@ -1262,6 +1266,17 @@ def priority_badge(level: object, fallback_priority: object = "normal") -> str:
     return f"{meta['icon']} P{priority_level_from_value(level, fallback_priority)} {meta['short']}"
 
 
+def kanban_column_label(column_key: str) -> str:
+    for key, labels, _ in KANBAN_COLUMNS:
+        if key == column_key:
+            return labels.get(current_lang(), labels["es"])
+    return column_key
+
+
+def text_es_en(es_text: str, en_text: str) -> str:
+    return en_text if current_lang() == "en" else es_text
+
+
 def status_for_board(status: str) -> str:
     if status == "atrasada":
         return "en_progreso"
@@ -1280,17 +1295,29 @@ def days_late(due_date: object) -> int:
 
 def sync_overdue_assignments() -> None:
     today = date.today().isoformat()
-    rows = fetch_all(
-        """
-        SELECT id, status
-        FROM assignments
-        WHERE due_date IS NOT NULL
-          AND due_date != ''
-          AND due_date < ?
-          AND status NOT IN ('terminada', 'cancelada', 'atrasada')
-        """,
-        (today,),
-    )
+    if using_postgres():
+        rows = fetch_all(
+            """
+            SELECT id, status
+            FROM assignments
+            WHERE due_date IS NOT NULL
+              AND due_date < ?
+              AND status NOT IN ('terminada', 'cancelada', 'atrasada')
+            """,
+            (today,),
+        )
+    else:
+        rows = fetch_all(
+            """
+            SELECT id, status
+            FROM assignments
+            WHERE due_date IS NOT NULL
+              AND due_date != ''
+              AND due_date < ?
+              AND status NOT IN ('terminada', 'cancelada', 'atrasada')
+            """,
+            (today,),
+        )
     for row in rows:
         set_assignment_status(
             int(row["id"]),
@@ -2102,6 +2129,26 @@ def render_dashboard() -> None:
     late = df[df["is_late"]]
     compliance = (len(done) / max(len(df[~df["status"].isin(["cancelada"])]), 1)) * 100
 
+    st.markdown(
+        f"""
+        <div class="ops-hero">
+            <div>
+                <div class="ops-eyebrow">{text_es_en('Gestion operativa 2.0', 'Operations management 2.0')}</div>
+                <div class="ops-title">{text_es_en('Control visual de actividades', 'Visual activity control')}</div>
+                <div class="ops-subtitle">
+                    {text_es_en('Prioridades, atrasos, responsables, avance y carga de trabajo en una sola vista.',
+                                'Priorities, late work, owners, progress, and workload in one view.')}
+                </div>
+            </div>
+            <div class="ops-health">
+                <span>{text_es_en('Cumplimiento', 'Compliance')}</span>
+                <strong>{compliance:.1f}%</strong>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
     kpi_cols = st.columns(6)
     kpi_cols[0].metric("Actividades Totales" if current_lang() == "es" else "Total Activities", len(df))
     kpi_cols[1].metric("Pendientes" if current_lang() == "es" else "Pending", len(pending))
@@ -2514,17 +2561,17 @@ def render_kanban() -> None:
 
     active_df = df[~df["status"].isin(["cancelada"])].copy()
     cols = st.columns(4)
-    for col, (column_key, column_label, _) in zip(cols, KANBAN_COLUMNS):
+    for col, (column_key, _, _) in zip(cols, KANBAN_COLUMNS):
         column_df = active_df[active_df["board_column"] == column_key].sort_values(
             ["priority_level", "due_date", "created_at"],
             na_position="last",
         )
         with col:
-            st.markdown(f"### {column_label}  {len(column_df)}")
+            st.markdown(f"### {kanban_column_label(column_key)}  {len(column_df)}")
             for item in column_df.itertuples():
                 meta = priority_meta(item.priority_level, item.priority)
                 late_text = (
-                    f"<div class='late-note'>Atrasada por {int(item.days_late)} dias</div>"
+                    f"<div class='late-note'>{text_es_en('Atrasada por', 'Late by')} {int(item.days_late)} {text_es_en('dias', 'days')}</div>"
                     if bool(item.is_late)
                     else ""
                 )
@@ -2541,11 +2588,11 @@ def render_kanban() -> None:
                         <div class="kanban-badges">
                             <span style="background:{meta['color']}; color:{meta['text']}">{priority_badge(item.priority_level, item.priority)}</span>
                             <span>{option_label(item.status)}</span>
-                            <span>{item.due_date or 'Sin fecha'}</span>
+                            <span>{item.due_date or text_es_en('Sin fecha', 'No date')}</span>
                         </div>
                         {late_text}
                         <div class="progress-track"><div style="width:{float(item.progress_pct):.1f}%"></div></div>
-                        <div class="kanban-meta">{float(item.progress_pct):.1f}% avance</div>
+                        <div class="kanban-meta">{float(item.progress_pct):.1f}% {text_es_en('avance', 'progress')}</div>
                         <div>{tags_html}</div>
                     </div>
                     """,
@@ -2558,12 +2605,11 @@ def render_kanban() -> None:
                     use_container_width=True,
                 ):
                     st.session_state["kanban_selected_assignment"] = int(item.id)
-                next_label = action_cols[1].selectbox(
+                next_column = action_cols[1].selectbox(
                     "Mover" if current_lang() == "es" else "Move",
-                    options=list(KANBAN_STATUS_TARGETS),
-                    index=list(KANBAN_STATUS_TARGETS.values()).index(item.status)
-                    if item.status in KANBAN_STATUS_TARGETS.values()
-                    else 0,
+                    options=[column[0] for column in KANBAN_COLUMNS],
+                    index=[column[0] for column in KANBAN_COLUMNS].index(status_for_board(item.status)),
+                    format_func=kanban_column_label,
                     key=f"kanban_move_{int(item.id)}",
                     label_visibility="collapsed",
                 )
@@ -2574,7 +2620,7 @@ def render_kanban() -> None:
                 ):
                     set_assignment_status(
                         int(item.id),
-                        KANBAN_STATUS_TARGETS[next_label],
+                        KANBAN_STATUS_TARGETS[next_column],
                         int(user["id"]),
                         "Cambio desde Kanban.",
                     )
@@ -2640,7 +2686,7 @@ def render_calendar() -> None:
         events,
         eventClick: function(info) {{
             const p = info.event.extendedProps;
-            alert(info.event.title + "\\n" + p.prioridad + "\\n" + p.estado + "\\nAvance: " + p.avance);
+            alert(info.event.title + "\\n" + p.prioridad + "\\n" + p.estado + "\\n{text_es_en('Avance', 'Progress')}: " + p.avance);
         }}
     }});
     calendar.render();
@@ -2741,7 +2787,7 @@ def render_gantt() -> None:
                 "Avance": float(item.progress_pct),
                 "Estado": option_label(item.status),
                 "Responsable": item.responsable,
-                "Color": "Atrasada" if item.status == "atrasada" else option_label(item.status),
+                "Color": text_es_en("Atrasada", "Late") if item.status == "atrasada" else option_label(item.status),
             }
         )
 
@@ -2755,7 +2801,7 @@ def render_gantt() -> None:
         option_label("en proceso"): "#2563eb",
         option_label("enviada a revision"): "#f97316",
         option_label("terminada"): "#16a34a",
-        "Atrasada": "#dc2626",
+        text_es_en("Atrasada", "Late"): "#dc2626",
     }
     fig = px.timeline(
         gantt_df,
@@ -4397,8 +4443,9 @@ def main() -> None:
             color: var(--crevel-ink);
         }
         .block-container {
-            padding-top: 1.6rem;
+            padding-top: 1.2rem;
             color: var(--crevel-ink);
+            max-width: 1500px;
         }
         h1, h2, h3, h4, h5, h6, p, label, span, div {
             color: var(--crevel-ink);
@@ -4424,6 +4471,64 @@ def main() -> None:
             padding: 14px 16px;
             box-shadow: 0 8px 20px rgba(21, 21, 21, 0.06);
         }
+        div[data-testid="stMetric"] label {
+            color: var(--crevel-muted);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0;
+            font-size: 0.72rem;
+        }
+        div[data-testid="stMetricValue"] {
+            font-weight: 900;
+        }
+        .ops-hero {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            background: linear-gradient(135deg, #151515 0%, #3b2f13 100%);
+            border: 1px solid #2f2a20;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin: 6px 0 18px 0;
+            box-shadow: 0 14px 34px rgba(21, 21, 21, 0.18);
+        }
+        .ops-eyebrow {
+            color: #f2c230;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            margin-bottom: 6px;
+        }
+        .ops-title {
+            color: #ffffff;
+            font-size: 1.7rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+        .ops-subtitle {
+            color: #f8f3e8;
+            margin-top: 8px;
+            max-width: 760px;
+        }
+        .ops-health {
+            min-width: 150px;
+            background: #fffdf7;
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+        .ops-health span {
+            display: block;
+            color: var(--crevel-muted);
+            font-weight: 800;
+            font-size: 0.78rem;
+        }
+        .ops-health strong {
+            color: var(--crevel-red);
+            font-size: 1.7rem;
+            font-weight: 900;
+        }
         .kanban-card,
         .activity-panel {
             background: #fffdf7;
@@ -4433,6 +4538,10 @@ def main() -> None:
             padding: 12px;
             margin: 0 0 10px 0;
             box-shadow: 0 8px 20px rgba(21, 21, 21, 0.06);
+        }
+        .kanban-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 28px rgba(21, 21, 21, 0.11);
         }
         .kanban-title,
         .activity-panel-title {
